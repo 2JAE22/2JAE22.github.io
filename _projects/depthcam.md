@@ -1,4 +1,5 @@
 ---
+published: false
 permalink: /projects/depthcam/
 title: DepthCam
 title_ko: DepthCam

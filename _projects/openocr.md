@@ -1,4 +1,5 @@
 ---
+published: false
 permalink: /projects/openocr/
 title: OpenOCR Viewer
 title_ko: OpenOCR Viewer

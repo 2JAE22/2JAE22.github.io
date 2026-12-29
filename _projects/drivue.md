@@ -1,4 +1,5 @@
 ---
+published: false
 permalink: /projects/drivue/
 title: DRIVUE
 title_ko: 이차 뭐지?
