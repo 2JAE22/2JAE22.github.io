@@ -1,0 +1,21 @@
+<div class="publications">
+  {% for paper in site.data.publications %}
+  {% if paper.doi %}{% assign target = paper.doi | prepend: 'https://doi.org/' %}{% else %}{% assign target = paper.pdf | prepend: '/paper/' %}{% endif %}
+  <article class="paper">
+    <div>
+      <p class="meta">{{ paper.venue }} · {{ paper.year }}</p>
+      <h3 lang="en"><a href="{{ target }}">{{ paper.title }}</a></h3>
+      <p class="authors">{% if lang == 'ko' %}<b>이재건</b>, {% if paper.coauthor %}권태준, {% endif %}최장훈{% else %}<b>Jaegun Lee</b>, {% if paper.coauthor %}Taejun Kwon, {% endif %}Janghoon Choi{% endif %}</p>
+      {% unless include.compact %}<p>{{ paper[lang] }}</p>{% endunless %}
+      <div class="resources">
+        {% if paper.doi %}<a href="{{ target }}">{{ t.paper }} {% include icon.html name='out' %}</a>{% endif %}
+        {% if paper.pdf %}<a href="/paper/{{ paper.pdf }}">{% if paper.manuscript %}{% if lang == "ko" %}투고본 {% else %}Manuscript {% endif %}{% endif %}PDF {% include icon.html name='out' %}</a>{% endif %}
+        {% if paper.poster %}<a href="/paper/{{ paper.poster }}">{{ t.poster }} {% include icon.html name='out' %}</a>{% endif %}
+        {% if paper.code %}<a href="{{ site.github_url }}/{{ paper.code }}">{{ t.code }} {% include icon.html name='out' %}</a>{% endif %}
+        {% if paper.demo %}<a href="{{ root }}{{ paper.demo }}">{{ t.demo }} {% include icon.html name='arrow' %}</a>{% endif %}
+      </div>
+    </div>
+    {% unless include.compact %}<a class="illustration" href="/paper/{{ paper.figure }}"><img loading="lazy" src="/paper/{{ paper.figure }}" alt="{{ paper.venue }} · {% if lang == 'ko' %}연구 그림 크게 보기{% else %}View figure{% endif %}"></a>{% endunless %}
+  </article>
+  {% endfor %}
+</div>

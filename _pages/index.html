@@ -1,0 +1,74 @@
+---
+layout: default
+section: home
+permalink: /
+title: 컴퓨터 비전과 AI 개발
+title_en: Computer vision and AI development
+description: 이재건의 프로젝트와 연구 기록. 논문 읽기를 돕는 Chrome 확장 프로그램부터 사진의 깊이를 추정하는 앱까지 직접 만든 도구를 소개합니다.
+description_en: Projects and publications by Jaegun Lee, from a Chrome extension for reading papers to an app for editing photos with depth maps.
+---
+{% include locale.html %}
+<section class="intro">
+  <div class="intro-copy">
+    <p class="discipline">{{ t.role }}</p>
+    <h1>{{ t.name }} <span lang="{% if lang == 'ko' %}en{% else %}ko{% endif %}">{% if lang == 'ko' %}Jaegun Lee{% else %}이재건{% endif %}</span></h1>
+    <p class="lead">{% if lang == 'ko' %}사진 한 장으로 깊이를 추정하는 앱과 논문에서 밑줄 친 문장을 영상으로 옮기는 도구를 만듭니다.{% else %}I build tools that estimate depth from a single photo and turn passages I highlight in papers into video explainers.{% endif %}</p>
+    <div class="actions">
+      <a class="button primary" href="{{ site.github_url }}">{% include icon.html name='github' %} GitHub {% include icon.html name='out' %}</a>
+      <a class="button" href="mailto:{{ site.email }}">{% include icon.html name='mail' %} {{ t.email }}</a>
+    </div>
+  </div>
+  {% include compare.html %}
+</section>
+<section class="block selected" id="projects">
+  <div class="section-head">
+    <h2>{% if lang == 'ko' %}2026 대표 프로젝트{% else %}2026 highlights{% endif %}</h2>
+    <a class="more" href="{{ root }}/projects/">{{ t.all_projects }} {% include icon.html name='arrow' %}</a>
+  </div>
+  {% assign selected = site.projects | where: 'featured', true | sort: 'order' %}
+  <div class="works">
+    {% for project in selected %}{% include work.html %}{% endfor %}
+  </div>
+</section>
+<section class="block notes" id="news">
+  <h2>{{ t.now }}</h2>
+  <div>
+    {% if lang == 'ko' %}
+    <p>경북대학교에서 석사 학위를 받고 취업했습니다. 석사 논문을 바탕으로 쓴 <a href="https://doi.org/10.3390/s26041120">Flow-Multi</a>는 2월에 <span lang="en">Sensors</span>에 실렸습니다.</p>
+    <p>올해는 논문을 읽는 일에서 출발해 도구를 만들었습니다. 새 논문과 X 글은 <a href="/projects/inbox/">수집함</a>에 모으고, 원문에서 고른 대목은 인스타그램 카드와 해설 영상으로 풀어냈습니다. 사진 속 차를 알아보는 <a href="/projects/drivue/">이차 뭐지?</a>도 만들었습니다.</p>
+    <h3>{{ t.next }}</h3>
+    <p>논문에서 발견한 아이디어를 직접 써 볼 수 있는 앱으로 만들고 싶습니다. 개발 과정도 한국어와 영어로 기록해 해외 사용자들에게 제 도구를 소개하려 합니다.</p>
+    {% else %}
+    <p>I earned my master’s degree at Kyungpook National University and started a new job. In February, <span lang="en">Sensors</span> published <a href="https://doi.org/10.3390/s26041120">Flow-Multi</a>, the paper based on my thesis.</p>
+    <p>My reading routine led to a series of small tools. I collect new papers and posts from X in <a href="/en/projects/inbox/">a research inbox</a> and turn selected passages into Instagram slides and short videos. I also built <a href="/en/projects/drivue/">DRIVUE</a> to identify cars in photos.</p>
+    <h3>{{ t.next }}</h3>
+    <p>I want to turn ideas I find in papers into apps people can try. I plan to share how I build them in Korean and English and bring these tools to people outside Korea.</p>
+    {% endif %}
+  </div>
+</section>
+<section class="block" id="publications">
+  <div class="section-head"><h2>{{ t.publications }}</h2></div>
+  {% include publications.html %}
+</section>
+<section class="block" id="awards">
+  <div class="section-head">
+    <h2 id="-honors-and-awards">{{ t.award_list }}</h2>
+    <a class="more" href="{{ root }}/awards/">{{ t.all_awards }} {% include icon.html name="arrow" %}</a>
+  </div>
+  {% include awards.html %}
+</section>
+<section class="block profile" id="profile">
+  <div class="person">
+    <img loading="lazy" src="/images/about/profile_image2.png" width="108" height="144" alt="{{ t.name }}">
+    <div>
+      <h2>{{ t.name }}</h2>
+      <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+      <div class="resources">
+        <a href="{{ root }}/cv/">{{ t.cv }} {% include icon.html name='arrow' %}</a>
+        <a href="/pdf/cv{% if lang == 'ko' %}-ko{% endif %}.pdf">{{ t.cv }} PDF {% include icon.html name='out' %}</a>
+        <a href="/pdf/portfolio.pdf">{{ t.portfolio }} <small>PDF · {% if lang == 'ko' %}한국어{% else %}Korean{% endif %}</small> {% include icon.html name='out' %}</a>
+      </div>
+    </div>
+  </div>
+  <div>{% include education.html %}</div>
+</section>

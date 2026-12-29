@@ -1,0 +1,8 @@
+<a class="work-row" href="{{ root }}{{ project.url }}">
+  <div>
+    <h3>{% if lang == 'ko' %}{{ project.title }}{% else %}{{ project.title_en }}{% endif %}</h3>
+    <p>{% if lang == 'ko' %}{{ project.description }}{% else %}{{ project.description_en }}{% endif %}</p>
+  </div>
+  <span class="meta">{{ project.category[lang] }} · {{ project.year }}</span>
+  {% include icon.html name="arrow" %}
+</a>

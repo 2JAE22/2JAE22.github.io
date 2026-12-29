@@ -1,0 +1,15 @@
+{% assign heading = include.heading | default: 'h3' %}
+{% assign sorted_awards = site.awards | sort: 'date' | reverse %}
+<div class="award-list">
+  {% for item in sorted_awards %}
+    <a class="award-row" href="{{ item.url | prepend: root | relative_url }}">
+      <time datetime="{{ item.date | date: '%Y-%m' }}">{{ item.date | date: '%Y.%m' }}</time>
+      <div>
+        <{{ heading }}>{% if lang == 'ko' %}{{ item.title }}{% else %}{{ item.title_en }}{% endif %}</{{ heading }}>
+        {% if include.details %}<p>{% if lang == 'ko' %}{{ item.description }}{% else %}{{ item.description_en }}{% endif %}</p>{% endif %}
+      </div>
+      <span>{{ item.prize[lang] }}</span>
+      {% include icon.html name="arrow" %}
+    </a>
+  {% endfor %}
+</div>

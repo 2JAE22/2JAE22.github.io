@@ -1,15 +1,6 @@
-<footer class="footer">
-
-	<div class="wrap">
-
-		<p class="footer__text">{{ site.data.settings.footer_settings.footer_tagline }}</p>
-
-		<div class="footer__copyright">
-			<span>© {{ 'now' | date: "%Y" }} {{ site.data.settings.basic_settings.host_name }}</span>
-		</div>
-
-		{% include socials.html %}
-
-	</div>
-
+<footer class="wrap footer">
+  <span>© {{ site.time | date: '%Y' }} Jaegun Lee</span>
+  <a href="mailto:{{ site.email }}">{{ t.email }}</a>
+  <a href="{{ site.github_url }}">GitHub</a>
+  <a href="#top">{{ t.back }} {% include icon.html name='up' %}</a>
 </footer>

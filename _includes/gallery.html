@@ -1,0 +1,7 @@
+{% assign images = include.files | split: ',' %}
+<div class="gallery">
+  {% for file in images %}
+    {% assign path = include.folder | append: '/' | append: file | relative_url %}
+    <a href="{{ path }}"><img loading="lazy" src="{{ path }}" alt="{{ include.label }} {{ forloop.index }}"></a>
+  {% endfor %}
+</div>

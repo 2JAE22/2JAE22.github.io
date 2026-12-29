@@ -1,0 +1,16 @@
+<figure class="depth-demo">
+  <div class="compare" style="--split:60%">
+    <img class="depth-result" src="/images/work/river-depth.png" width="560" height="420" alt="{{ t.depth }}">
+    <img class="scene" src="/images/about/banner_image.jpg" width="1411" height="1058" alt="{% if lang == 'ko' %}해 질 무렵 강과 다리, 오른쪽으로 이어지는 산책로{% else %}A river at dusk with a footpath on the right and a bridge in the distance{% endif %}" fetchpriority="high">
+    <span aria-hidden="true" class="compare-label original">{{ t.original }}</span>
+    <span aria-hidden="true" class="compare-label depth">{{ t.depth }}</span>
+    <span class="divider">{% include icon.html name='move' %}</span>
+    <input type="range" min="0" max="100" value="60" aria-label="{{ t.compare }}" data-original="{{ t.original }}" data-depth="{{ t.depth }}">
+  </div>
+  <figcaption>
+    {% if page.section == 'home' %}
+      <a href="{{ root }}/projects/depthcam/">DepthCam {% include icon.html name='arrow' %}</a>
+    {% endif %}
+    <span>{{ t.hint }}</span>
+  </figcaption>
+</figure>

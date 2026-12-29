@@ -1,89 +1,39 @@
 ---
-title: Video-to-BackgroundMusic
-featured_image: "images/projects/V2M/ASK_Video.png"
-start_date: '2025-04-08'
-end_date: '2025-05-28'
-last_modified_at: '2025-05-29 22:00:00'
+title: 영상에 맞춘 배경음악 생성
+title_en: Video to background music
+description: 장면을 설명하는 문장을 만들고 그 문장을 바탕으로 영상에 어울리는 배경음악을 생성했습니다.
+description_en: A pipeline that describes a scene in words and uses the description to generate a soundtrack.
+category: { ko: 멀티모달 AI, en: Multimodal AI }
+year: 2025
+order: 10
+repo: Video-to-BackgroundMusic
+pdf: /paper/ASK_2025_Video-to-Music/PDF_ASK_Video-to-Music.pdf
+demo: /projects/CV/Video-to-BackgroundMusic/
 ---
+{% include locale.html %}
+{% if lang == 'ko' %}
+## 영상과 음악을 잇는 문장
 
+VideoLLaMA3가 영상 속 행동과 장면의 분위기를 글로 설명하면, YuE가 이 문장을 조건으로 음악을 생성합니다. 두 모델 사이의 문장을 직접 확인할 수 있어 장면이 어떻게 해석됐는지 살펴볼 수 있습니다.
 
+권태준, 최장훈과 함께 진행한 연구로 ASK 2025에서 발표했습니다.
+{% else %}
+## A caption between the video and the music
 
+VideoLLaMA3 describes the action and mood of a scene. YuE uses that caption to generate music. Reading the intermediate text lets us inspect how the model interpreted the scene.
 
+I worked with Taejun Kwon and Janghoon Choi on this project for ASK 2025.
+{% endif %}
 
-![V2M](../images/projects/V2M/ASK_Video.png)
+![VideoLLaMA3 → YuE](/images/projects/V2M/ASK_Video.png)
 
-👉 [Paper](../paper/ASK_2025_Video-to-Music/PDF_ASK_Video-to-Music.pdf)
-<br>
-👉 [Project Page](https://2jae22.github.io/projects/CV/Video-to-BackgroundMusic/)
+## {{ t.demo }}
 
-
-## Abstract
-
-This project presents an end-to-end framework for <strong>automatically understanding video content and generating aligned multimedia outputs</strong>. 
-The proposed system analyzes visual semantics from input videos and produces structured representations that enable downstream generation and evaluation.
-Our approach demonstrates robust performance across diverse video scenarios, highlighting its applicability to real-world multimedia pipelines.
-
-<br/>
-
-## Introduction
-
-With the rapid growth of multimedia content, automated understanding and generation of video-related information have become increasingly important.
-Recent advances in vision-language models have enabled more accurate semantic interpretation of visual data.
-In this project, we focus on designing a unified pipeline that connects video understanding with generation-oriented objectives, emphasizing scalability and qualitative consistency.
-
-<br/>
-
-## Method
-
-Our method consists of a structured pipeline that processes input videos and transforms them into semantically meaningful representations.
-The overall architecture is designed to be modular, allowing each component to be independently improved or replaced.
-
-<!-- Method image placeholder -->
-<div style="width:100%; text-align:center; margin:24px 0;">
-  <img src="../images/projects/V2M/ASK_Video.png"
-       alt="Overview of the proposed method"
-       style="max-width:100%; height:auto; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,0.1);" />
-  <p style="font-size:0.9em; color:#666; margin-top:8px;">
-    Figure. Overall architecture of the proposed framework.
-  </p>
+<div class="clips">
+  <b>{{ t.original }}</b><b>{{ t.output }}</b>
+  {% for n in (1..4) %}
+  <video controls preload="none" playsinline aria-label="{{ t.demo }} {{ n }}" src="/images/projects/V2M/video{{ n }}.mp4"></video>
+  {% endfor %}
 </div>
 
-<br/>
-
-### Result
-
-We evaluate our approach through qualitative results that demonstrate the effectiveness of the proposed framework.
-The following examples illustrate representative outputs under different conditions.
-
-<div style="width:100%; margin:24px 0;">
-
-  <!-- Column headers -->
-  <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:16px; margin-bottom:8px;">
-    <div style="text-align:center; font-weight:600;">Before</div>
-    <div style="text-align:center; font-weight:600;">After</div>
-  </div>
-
-  <!-- Video grid -->
-  <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:16px;">
-
-    <!-- Row 1 -->
-    <video controls preload="metadata" style="width:100%; border-radius:8px;">
-      <source src="../images/projects/V2M/video1.mp4" type="video/mp4">
-    </video>
-
-    <video controls preload="metadata" style="width:100%; border-radius:8px;">
-      <source src="../images/projects/V2M/video2.mp4" type="video/mp4">
-    </video>
-
-    <!-- Row 2 -->
-    <video controls preload="metadata" style="width:100%; border-radius:8px;">
-      <source src="../images/projects/V2M/video3.mp4" type="video/mp4">
-    </video>
-
-    <video controls preload="metadata" style="width:100%; border-radius:8px;">
-      <source src="../images/projects/V2M/video4.mp4" type="video/mp4">
-    </video>
-
-  </div>
-</div>
-
+[{{ t.demo }} · 7]({{ root }}/projects/CV/Video-to-BackgroundMusic/)

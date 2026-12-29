@@ -1,80 +1,43 @@
-site: 2JAE22 (Jaegun Lee)
-
-url: 
-baseurl: 
+title: Jaegun Lee
+url: https://2jae22.github.io
+baseurl: ""
+lang: ko
+excerpt_separator: ""
+timezone: Asia/Seoul
+email: leejken530@knu.ac.kr
+github_url: https://github.com/2JAE22
 
 collections:
   pages:
     output: true
     permalink: /:name
-
   projects:
     output: true
     permalink: /projects/:path
-
-  archives:
-    output: true
-    permalink: /archives/:path
-
-  awards:                # ← 이 줄 추가
+  awards:
     output: true
     permalink: /awards/:path
 
 defaults:
-  -
-    scope:
-      path: ""
-    values:
-      layout: "default"
-  -
-    scope:
-      path: ""
-      type: "pages"
-    values:
-      layout: "page"
-  -
-    scope:
-      path: ""
-      type: "posts"
-    values:
-      layout: "post"
-  -
-    scope:
-      path: ""
-      type: "projects"
-    values:
-      layout: "project"
-  - 
-    scope:
-      path: ""
-      type: "archives"
-    values:
-      layout: "archive"
-  -
-    scope:
-      path: ""
-      type: "awards"
-    values:
-      layout: "award"
-
-markdown: kramdown
-highlighter: rouge
-
-kramdown:
-  input: GFM
-  syntax_highlighter: rouge
-  
-sass:
-  style: compressed
-
+  - scope: { path: "" }
+    values: { layout: default, lang: ko }
+  - scope: { path: "", type: projects }
+    values: { layout: project, section: projects }
+  - scope: { path: "", type: awards }
+    values: { layout: award, section: awards }
 
 plugins:
-  - jekyll-paginate
   - jekyll-sitemap
 
-paginate: 6
-paginate_path: "/blog/page:num/"
-
-future: true
-
-timezone: Asia/Seoul
+exclude:
+  - README.md
+  - github블로그_정리.txt
+  - vendor
+  - tests
+  - css/style.scss
+  - css/fontawesome.all.min.css
+  - js/personal.js
+  - js/personal-min.js
+  - js/plugins
+  - js/plugins.js
+  - js/plugins-min.js
