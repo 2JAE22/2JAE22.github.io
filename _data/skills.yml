@@ -1,0 +1,11 @@
+- {label: Python, color: "3776AB", icon: python}
+- {label: FastAPI, color: "00776D"}
+- {label: Airflow, color: "01739E"}
+- {label: PyTorch, color: "C6391D"}
+- {label: Docker, color: "1373AE", icon: docker}
+- {label: HTML5, color: "C43412", icon: html5}
+- {label: CSS, color: "1572B6", icon: css3-alt}
+- {label: JavaScript, color: "F7DF1E", ink: "#1B2026", icon: js}
+- {label: MySQL, color: "386782"}
+- {label: GitHub, color: "181717", icon: github}
+- {label: GitHub Actions, color: "1165BC"}

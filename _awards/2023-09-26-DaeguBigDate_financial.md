@@ -1,15 +1,18 @@
 ---
+title: "5th Daegu Big Data Analysis Competition"
+title_ko: "제5회 대구 빅데이터 분석 경진대회"
+description: "We forecast card sales to identify sectors where access to credit might lag behind business growth."
+description_ko: "매출 추세에 비해 금융 지원을 받기 어려운 업종을 찾기 위해 카드 매출을 예측했습니다."
+prize: "Finance division award"
+prize_ko: "금융 부문 수상"
 layout: award
-title: "2023 Financial Forecasting for Underbanked Industries"
-subtitle: "2023 Daegu Big Data Financial Analysis Project"
 start_date: 2023-05-01
 end_date: 2023-09-26
 featured_image: "/images/awards/2023-09-26-DaeguBigDate_financial/Result1.png"
 published: true
 ---
-
-## 🏆 Excellent Award (2nd Prize)
-### 2023 KNU K-Digital Platform Hackathon
+## 🏆 Finance Division Award
+### 5th Daegu Big Data Analysis Competition
 
 <br/>
 
@@ -49,7 +52,7 @@ This approach supplements conventional credit evaluation with **objective, data-
 
 ### 2) Exploratory Data Analysis (EDA)
 
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin: 20px 0;">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; margin: 20px 0;">
   <div style="text-align: center;">
     <img src="/images/awards/2023-09-26-DaeguBigDate_financial/EDA1.png" alt="Sales Trends by Industry" style="width:100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
     <p style="font-size: 0.9em; color: gray; margin-top: 8px;">📊 Sales Trends Across Multiple Industries</p>
@@ -86,12 +89,12 @@ This approach supplements conventional credit evaluation with **objective, data-
   gap: 15px;
   margin-bottom: 30px;
 ">
-  <img src="/images/awards/2023-09-26-DaeguBigDate_financial/Result1.png" style="width:100%; border-radius:5px;">
-  <img src="/images/awards/2023-09-26-DaeguBigDate_financial/Result2.png" style="width:100%; border-radius:5px;">
-  <img src="/images/awards/2023-09-26-DaeguBigDate_financial/Result3.png" style="width:100%; border-radius:5px;">
-  <img src="/images/awards/2023-09-26-DaeguBigDate_financial/Result4.png" style="width:100%; border-radius:5px;">
-  <img src="/images/awards/2023-09-26-DaeguBigDate_financial/Result5.png" style="width:100%; border-radius:5px;">
-  <img src="/images/awards/2023-09-26-DaeguBigDate_financial/Result6.png" style="width:100%; border-radius:5px;">
+  <img loading="lazy" alt="Card sales forecast 1" src="/images/awards/2023-09-26-DaeguBigDate_financial/Result1.png" style="width:100%; border-radius:5px;">
+  <img loading="lazy" alt="Card sales forecast 2" src="/images/awards/2023-09-26-DaeguBigDate_financial/Result2.png" style="width:100%; border-radius:5px;">
+  <img loading="lazy" alt="Card sales forecast 3" src="/images/awards/2023-09-26-DaeguBigDate_financial/Result3.png" style="width:100%; border-radius:5px;">
+  <img loading="lazy" alt="Card sales forecast 4" src="/images/awards/2023-09-26-DaeguBigDate_financial/Result4.png" style="width:100%; border-radius:5px;">
+  <img loading="lazy" alt="Card sales forecast 5" src="/images/awards/2023-09-26-DaeguBigDate_financial/Result5.png" style="width:100%; border-radius:5px;">
+  <img loading="lazy" alt="Card sales forecast 6" src="/images/awards/2023-09-26-DaeguBigDate_financial/Result6.png" style="width:100%; border-radius:5px;">
 </div>
 
 
@@ -112,6 +115,6 @@ This approach supplements conventional credit evaluation with **objective, data-
 <br>
 **🏅 Award Received**
 <div style="background-color: #f8f9fa; border-left: 5px solid #007bff; padding: 15px; border-radius: 4px;">
-  <strong>Excellent Award (2nd Prize)</strong><br>
-  2023 Daegu Financial Competetion
+  <strong>Finance Division Award</strong><br>
+  5th Daegu Big Data Analysis Competition
 </div>

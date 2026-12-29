@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 560" font-family="Arial,sans-serif">
+<rect width="840" height="560" fill="#121820"/>
+<g transform="translate(65 72)">
+<text x="5" y="28" font-size="28" font-weight="bold" fill="white">AutoEdit</text>
+<g stroke="#3e4b5b" fill="none"><path d="M78 91H709M78 143H709M78 195H709M78 247H709M78 299H709M78 351H709M78 403H709"/><path d="M78 76v327M234 76v327M390 76v327M546 76v327M702 76v327" stroke-dasharray="4 4"/></g>
+<g font-size="16" font-family="monospace" fill="#a3b5c7"><text x="79" y="67">00:00</text><text x="232" y="67">00:05</text><text x="389" y="67">00:10</text><text x="545" y="67">00:15</text></g>
+<g font-size="18" fill="#bccde0" font-weight="bold"><text y="123">SEG</text><text y="175">SUB</text><text y="227">FX</text><text y="279">VOX</text><text y="331">SFX</text><text y="383">BGM</text></g>
+<path stroke-width="35" stroke="#427bbf" d="M80 116h130m6 0h250m6 0h227"/>
+<path stroke-width="33" stroke="#8d75c6" d="M88 169h96m42 0h171m45 0h110m13 0h124"/>
+<path stroke-width="33" stroke="#bf775a" d="M179 221h69m166 0h90"/>
+<path stroke-width="33" stroke="#218786" d="M91 273h106m27 0h187m27 0h255"/>
+<path stroke-width="33" stroke="#cfa359" d="M175 325h27m242 0h43m106 0h29"/>
+<path stroke-width="33" stroke="#225c60" d="M80 377h619"/>
+<path stroke="#7dd7cc" stroke-width="2" fill="none" d="M85 376l30 -3 12 6 8 -13 8 19 11 -14 20 8 22 -5 5 6 25 -3 26 5 5 -13 15 16 6 -10 31 3 6 -9 27 11 15 -6 3 -4 7 10 22 -7 12 12 13 -18 17 16 12 -7 21 4 16 -9 23 11 12 -7 17 4 12 -11 9 14 20 -6 23 3 26 -8 6 10 29 -6 9 3 21 -3 18 2"/>
+<path stroke="#ff7870" stroke-width="3" d="M331 77V411"/><path fill="#ff7870" d="M320 70h22v10l-11 11-11 -11Z"/>
+</g></svg>

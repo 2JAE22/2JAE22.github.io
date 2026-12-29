@@ -1,0 +1,7 @@
+<h2 id="honors-and-awards">📌{% if lang == "ko" %}수상 경력{% else %}Honors and Awards{% endif %}</h2>
+{% assign awards = site.awards | sort: "date" | reverse %}
+{% for item in awards %}
+<p><strong>{% if lang == "ko" %}{{ item.date | date: "%Y년 %-m월" }}{% else %}{{ item.date | date: "%b. %Y" }}{% endif %}</strong> &nbsp; <em>{% if lang == "ko" %}{{ item.prize_ko }}{% else %}{{ item.prize }}{% endif %}</em><br>
+<a href="{{ root }}{{ item.url | uri_escape }}">{% if lang == "ko" %}{{ item.title_ko }}{% else %}{{ item.title }}{% endif %}</a></p>
+<ul><li>{% if lang == "ko" %}{{ item.description_ko }}{% else %}{{ item.description }}{% endif %}</li></ul>
+{% endfor %}

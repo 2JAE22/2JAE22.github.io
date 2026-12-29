@@ -1,0 +1,9 @@
+<figure class="depth-demo">
+  <div class="compare">
+    <img src="/images/work/river-depth.png" width="560" height="420" alt="{% if page.lang == 'ko' %}강변 사진의 상대 깊이 지도{% else %}Estimated depth map of the riverside{% endif %}">
+    <img class="scene" src="/images/about/banner_image.jpg" width="1411" height="1058" alt="{% if page.lang == 'ko' %}강변 산책로와 다리{% else %}Riverside path and bridge{% endif %}">
+    <span class="divider" aria-hidden="true"></span>
+    <input type="range" min="0" max="100" value="54" aria-label="{% if page.lang == 'ko' %}원본 사진이 차지하는 비율{% else %}Percentage of the original photo visible{% endif %}">
+  </div>
+  <figcaption>{% if page.lang == 'ko' %}왼쪽은 원본, 오른쪽은 깊이 지도입니다. 경계선을 좌우로 움직여 비교해 보세요.{% else %}Drag the divider to compare the original photo on the left with the depth map on the right.{% endif %}</figcaption>
+</figure>

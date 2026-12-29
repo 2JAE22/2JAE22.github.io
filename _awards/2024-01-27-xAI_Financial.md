@@ -1,15 +1,18 @@
 ---
+title: "Korea National Open University Data Analysis Competition"
+title_ko: "한국방송통신대학교 데이터 분석 경진대회"
+description: "I built a tool to show how each feature contributed to a loan approval prediction."
+description_ko: "대출 승인 예측에 각 변수가 얼마나 영향을 미쳤는지 보여 주는 분석 도구를 만들었습니다."
+prize: "Excellence Award"
+prize_ko: "우수상"
 layout: award
-title: "2024 xAI-based Loan Screening Analysis"
-subtitle: "2024 xAI-based Loan Screening Analysis Project"
 start_date: 2023-12-20
 end_date: 2024-01-27
-featured_image: "images/awards/2024-01-27-xAI_Financial/xAI.png"
+featured_image: "/images/awards/2024-01-27-xAI_Financial/xAI.png"
 published: true
 ---
-
 ## 🏆 Excellence Award(2nd)
-### 2024 Korea National University Statistical Competition
+### 2024 Korea National Open University Data Analysis Competition
 
 <br/>
 
@@ -28,7 +31,7 @@ This project addresses the question:
 ## 💡 Proposed Solution
 <div style="
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 24px;
   margin: 24px 0;
 ">
@@ -45,7 +48,7 @@ This project addresses the question:
       box-shadow: 0 4px 6px rgba(0,0,0,0.1);
       background: #fff;
     ">
-      <img src="../images/awards/2024-01-27-xAI_Financial/xAI.png"
+      <img src="/images/awards/2024-01-27-xAI_Financial/xAI.png"
            alt="Global SHAP Analysis"
            style="
              width: 100%;
@@ -74,7 +77,7 @@ This project addresses the question:
       box-shadow: 0 4px 6px rgba(0,0,0,0.1);
       background: #fff;
     ">
-      <img src="../images/awards/2024-01-27-xAI_Financial/xAI2.png"
+      <img src="/images/awards/2024-01-27-xAI_Financial/xAI2.png"
            alt="Local SHAP Explanation"
            style="
              width: 100%;
@@ -102,23 +105,9 @@ By integrating **SHAP (SHapley Additive exPlanations)** [1] into the pipeline, t
 The formal SHAP equation is as follows:
 
 
-$$
-\phi_i = \sum_{S \subseteq N \setminus \{i\}}
-\frac{|S|!\,(M-|S|-1)!}{M!}
-\Big[
-f_{S \cup \{i\}}(x_{S \cup \{i\}})
--
-f_S(x_S)
-\Big]
-$$
+{% include shap.html %}
 
-where
-
-- **$N$**: the set of all features  
-- **$S$**: a subset of features excluding feature $i$  
-- **$M$**: the total number of features  
-- **$f_S(x_S)$**: the model prediction using only features in $S$  
-- **$\phi_i$**: the SHAP value (contribution) of feature $i$  
+Here, N is the set of all M features. S is a subset that excludes feature i. The formula compares the model output with and without feature i to calculate its contribution, φᵢ.
 
 This formula defines a fair way to **distribute the model output among features**
 by averaging each feature’s marginal contribution over all possible feature subsets.
@@ -155,8 +144,8 @@ specific prediction.
 ## 🎬 Results and Achievements
 <div style="display:flex; justify-content:center; margin:16px 0;">
   <video controls preload="metadata"
-         src="../images/awards/2024-01-27-xAI_Financial/xAI2.mp4"
-         poster="../images/awards/2024-01-27-xAI_Financial/xAI.png"
+         src="/images/awards/2024-01-27-xAI_Financial/xAI2.mp4"
+         poster="/images/awards/2024-01-27-xAI_Financial/xAI.png"
          style="width:80%; max-width:900px; border:1px solid #ddd; border-radius:10px;">
   </video>
 </div>
@@ -164,7 +153,7 @@ specific prediction.
 - **Model Performance Improvement**:
   - Accuracy before feature removal: **82.11%**
   - Accuracy after SHAP-based feature pruning: **84.55%**
-  - **+2.44% absolute accuracy gain**
+  - **2.44 percentage points higher accuracy**
 - **Interpretability Gains**:
   - Clearly identified key drivers of loan decisions (e.g., age, credit history, income stability)
   - Enabled case-level explanations for rejected applicants
@@ -177,7 +166,7 @@ specific prediction.
 
 
 ## Commemorative Photo
-![Commemorative Photo](..\images\awards\2024-01-27-xAI_Financial\xAI3_photo.png)
+![Commemorative Photo](/images/awards/2024-01-27-xAI_Financial/xAI3_photo.png)
 <br>
 
 

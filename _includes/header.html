@@ -1,45 +1,28 @@
 <header class="header">
-
-	<div class="wrap">
-
-		{% if site.data.settings.header_settings.logo_image %}
-		<a href="{{ site.baseurl }}/" class="header__logo">
-			<img src="{{ site.data.settings.header_settings.logo_image | relative_url }}" class="header__logo__img">
-		</a>
-		{% else %}
-		<a href="{{ site.baseurl }}/" class="header__title">
-			{{ site.data.settings.basic_settings.site_title }}
-		</a>
-		{% endif %}
-
-		<div class="menu">
-			<div class="menu__toggle js-menu-toggle">
-				<div class="menu__toggle__icon"><span></span></div>
-			</div>
-			<div class="menu__wrap">
-				<ul class="menu__list">
-					{% for item in site.data.settings.menu_settings.menu_items %}
-						{% if item.sub_items %}
-							<li class="menu__list__item menu__list__item--dropdown">
-								<a href="{{ item.url | relative_url }}" class="menu__list__item__link">{{ item.title }}</a>
-								<ul class="menu__dropdown">
-									{% for sub in item.sub_items %}
-										<li class="menu__dropdown__item">
-											<a href="{{ sub.url | relative_url }}" class="menu__dropdown__item__link">{{ sub.title }}</a>
-										</li>
-									{% endfor %}
-								</ul>
-							</li>
-						{% else %}
-							<li class="menu__list__item">
-								<a href="{{ item.url | relative_url }}" class="menu__list__item__link">{{ item.title }}</a>
-							</li>
-						{% endif %}
-					{% endfor %}
-				</ul>
-			</div>
-		</div>
-
-	</div>
-
+  <div class="wrap">
+    {% if site.data.settings.header_settings.logo_image %}
+      <a href="{{ root | append: '/' | relative_url }}" class="header__logo">
+        <img src="{{ site.data.settings.header_settings.logo_image | relative_url }}" class="header__logo__img" alt="{{ brand }}">
+      </a>
+    {% else %}
+      <a class="header__title" href="{{ root | append: '/' | relative_url }}">{{ brand }}</a>
+    {% endif %}
+    <div class="controls">
+      <nav class="menu" aria-label="{% if lang == 'ko' %}주요 메뉴{% else %}Main navigation{% endif %}">
+        <button class="menu__toggle" type="button" aria-label="{% if lang == 'ko' %}메뉴{% else %}Menu{% endif %}" aria-controls="nav-items" aria-expanded="false">
+          <span class="menu__toggle__icon" aria-hidden="true"><span></span></span>
+        </button>
+        <div class="menu__wrap" id="nav-items">
+          <ul class="menu__list">
+            {% for item in site.data.settings.menu_settings.menu_items %}
+              <li class="menu__list__item">
+                <a class="menu__list__item__link" href="{{ root | append: item.url | relative_url }}"{% if page.en_url == item.url %} aria-current="page"{% endif %}>{% if lang == "ko" %}{{ item.title_ko }}{% else %}{{ item.title }}{% endif %}</a>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </nav>
+      {% include preferences.html %}
+    </div>
+  </div>
 </header>

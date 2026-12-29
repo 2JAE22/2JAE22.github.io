@@ -1,0 +1,10 @@
+<div class="math-scroll">
+  <math display="block" aria-label="{% if page.lang == 'ko' %}변수 i의 섀플리 값{% else %}Shapley value for feature i{% endif %}">
+    <msub><mi>φ</mi><mi>i</mi></msub><mo>=</mo>
+    <munder><mo>∑</mo><mrow><mi>S</mi><mo>⊆</mo><mi>N</mi><mo>∖</mo><mo>{</mo><mi>i</mi><mo>}</mo></mrow></munder>
+    <mfrac><mrow><mo>|</mo><mi>S</mi><mo>|</mo><mo>!</mo><mo>(</mo><mi>M</mi><mo>−</mo><mo>|</mo><mi>S</mi><mo>|</mo><mo>−</mo><mn>1</mn><mo>)</mo><mo>!</mo></mrow><mrow><mi>M</mi><mo>!</mo></mrow></mfrac>
+    <mo>[</mo><msub><mi>f</mi><mrow><mi>S</mi><mo>∪</mo><mo>{</mo><mi>i</mi><mo>}</mo></mrow></msub>
+    <mo>(</mo><msub><mi>x</mi><mrow><mi>S</mi><mo>∪</mo><mo>{</mo><mi>i</mi><mo>}</mo></mrow></msub><mo>)</mo><mo>−</mo>
+    <msub><mi>f</mi><mi>S</mi></msub><mo>(</mo><msub><mi>x</mi><mi>S</mi></msub><mo>)</mo><mo>]</mo>
+  </math>
+</div>

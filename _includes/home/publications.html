@@ -1,0 +1,18 @@
+<h2 id="publications">📌{% if lang == 'ko' %}논문{% else %}Publications{% endif %}</h2>
+<p>{% if lang == "ko" %}† 교신저자　 C 학술대회　 J 학술지{% else %}† Corresponding author　 C Conference　 J Journal{% endif %}</p>
+{% for paper in site.data.publications %}
+<div class="publication" id="paper-{{ paper.id }}">
+  <h4 lang="en">[{{ paper.id }}] {{ paper.title }}</h4>
+  <a class="paper-figure" href="/paper/{{ paper.pdf }}"><img src="/paper/{{ paper.figure }}" alt="{{ paper.title | escape }} (PDF)" loading="lazy" width="240"></a>
+  <ul>
+    <li>{% if lang == 'ko' %}<b>이재건</b>, {% if paper.coauthor %}권태준, {% endif %}최장훈†{% else %}<b>Jaegun Lee</b>, {% if paper.coauthor %}Taejun Kwon, {% endif %}Janghoon Choi†{% endif %}</li>
+    <li>{% if lang == 'ko' %}주제　{{ paper.keywords_ko }}{% else %}Keywords　{{ paper.keywords }}{% endif %}</li>
+  </ul>
+  <p>{% if paper.doi %}<a href="https://doi.org/{{ paper.doi }}">{{ paper.venue }} ({{ paper.year }})</a>{% else %}<b>{{ paper.venue }} {{ paper.year }}</b>{% endif %}
+  · <a href="/paper/{{ paper.pdf }}">{% if paper.manuscript %}{% if lang == 'ko' %}투고 원고{% else %}Manuscript{% endif %}{% else %}{% if lang == 'ko' %}논문{% else %}Paper{% endif %}{% endif %} (PDF)</a>
+  {% if paper.poster %} · <a href="/paper/{{ paper.poster }}">{% if lang == 'ko' %}포스터{% else %}Poster{% endif %}</a>{% endif %}
+  {% if paper.code %} · <a href="https://github.com/2JAE22/{{ paper.code }}">{% if lang == 'ko' %}코드{% else %}Code{% endif %}</a>{% endif %}
+  {% if paper.demo %} · <a href="{{ root }}{{ paper.demo }}">{% if lang == 'ko' %}프로젝트 페이지{% else %}Project page{% endif %}</a>{% endif %}
+  </p>
+</div>
+{% endfor %}

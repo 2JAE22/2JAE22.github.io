@@ -1,0 +1,7 @@
+{%- assign lang = page.lang | default: "en" -%}
+{%- assign root = "" -%}
+{%- assign brand = site.data.settings.basic_settings.site_title -%}
+{%- if lang == "ko" -%}
+  {%- assign root = "/ko" -%}
+  {%- assign brand = site.data.settings.basic_settings.site_title_ko -%}
+{%- endif -%}

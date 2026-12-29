@@ -1,12 +1,14 @@
 ---
-title: "Naver AI Tech 7th"
-featured_image: "images/projects/Naver_boostcamp/naverai_1.png"
+title: "NAVER Boostcamp AI Tech 7"
+title_ko: "네이버 부스트캠프 AI Tech 7기"
+description: "Four computer vision projects covering sketch classification, waste detection, receipt OCR and hand bone segmentation."
+description_ko: "컴퓨터 비전 트랙에서 스케치 분류, 쓰레기 탐지, 영수증 OCR, 손뼈 분할을 실험했습니다."
+featured_image: "/images/projects/Naver_boostcamp/naverai_1.png"
 start_date: '2024-08-05'
 end_date: '2025-02-12'
 last_modified_at: '2026-01-06 21:00:00'
 ---
-
-![NaverBoostcamp Logo](../images/projects/Naver_boostcamp/naverai_2.png)
+![NaverBoostcamp Logo](/images/projects/Naver_boostcamp/naverai_2.png)
 
 <br/>
 
@@ -23,7 +25,7 @@ Below is a summary of the key projects and my specific contributions.
 
 <div style="
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 24px;
   margin: 24px 0;
 ">
@@ -38,7 +40,7 @@ Below is a summary of the key projects and my specific contributions.
       box-shadow: 0 4px 6px rgba(0,0,0,0.1);
       background: #fff;
     ">
-      <img src="../images/projects/Naver_boostcamp/Sketch_data_1.png"
+      <img src="/images/projects/Naver_boostcamp/Sketch_data_1.png"
            alt="Global SHAP Analysis"
            style="
              width: 100%;
@@ -66,7 +68,7 @@ Below is a summary of the key projects and my specific contributions.
       box-shadow: 0 4px 6px rgba(0,0,0,0.1);
       background: #fff;
     ">
-      <img src="../images/projects/Naver_boostcamp/Sketch_data_2.png"
+      <img src="/images/projects/Naver_boostcamp/Sketch_data_2.png"
            alt="Local SHAP Explanation"
            style="
              width: 100%;
@@ -100,7 +102,7 @@ Below is a summary of the key projects and my specific contributions.
 
 🛠️ **Methods**:
 
-![Sketch_method](../images/projects/Naver_boostcamp/Sketch_Method_1.png)
+![Sketch_method](/images/projects/Naver_boostcamp/Sketch_Method_1.png)
 
 - **Exploratory Data Analysis (EDA)**
   - Analyzed image count per class and class imbalance
@@ -134,7 +136,7 @@ Below is a summary of the key projects and my specific contributions.
 
 📊 **Result**:
 
-![Sketch_Result](../images/projects/Naver_boostcamp/Sketch_Result_1.png)
+![Sketch_Result](/images/projects/Naver_boostcamp/Sketch_Result_1.png)
 
 - Achieved up to **~0.92 classification accuracy**, outperforming naive augmentation baselines
 - Demonstrated that **dataset de-duplication and ambiguity removal** provided larger gains than architectural changes
@@ -149,9 +151,9 @@ Removing misleading samples consistently improved generalization, while indiscri
 
 ### 2. Trash Object Detection
 👉 [Code](https://github.com/2JAE22/objectdetection-cv-02)
-👉 [Report](../images/projects/Naver_boostcamp/TrashDetection_WrapupReport.pdf)
+👉 [Report](/images/projects/Naver_boostcamp/TrashDetection_WrapupReport.pdf)
 
-![Trash_overview](../images/projects/Naver_boostcamp/Trash_overview_1.png)
+![Trash_overview](/images/projects/Naver_boostcamp/Trash_overview_1.png)
 
 **Objective**: Detect and classify trash in high-resolution (1024x1024) images into 10 categories.
 * 🔍 **EDA**: ① Box ② Class ③ Color
@@ -174,7 +176,7 @@ Removing misleading samples consistently improved generalization, while indiscri
     background: #fff;
     box-shadow: 0 3px 6px rgba(0,0,0,0.08);
   ">
-    <img src="../images/projects/Naver_boostcamp/Trash_EDA_1_1.png"
+    <img loading="lazy" alt="Waste detection data analysis 1 1" src="/images/projects/Naver_boostcamp/Trash_EDA_1_1.png"
          style="width:100%; height:100%; object-fit: contain;">
   </div>
 
@@ -182,7 +184,7 @@ Removing misleading samples consistently improved generalization, while indiscri
   <div style="height:220px; display:flex; align-items:center; justify-content:center;
               overflow:hidden; border-radius:8px; background:#fff;
               box-shadow:0 3px 6px rgba(0,0,0,0.08);">
-    <img src="../images/projects/Naver_boostcamp/Trash_EDA_1_2.png"
+    <img loading="lazy" alt="Waste detection data analysis 1 2" src="/images/projects/Naver_boostcamp/Trash_EDA_1_2.png"
          style="width:100%; height:100%; object-fit: contain;">
   </div>
 
@@ -190,7 +192,7 @@ Removing misleading samples consistently improved generalization, while indiscri
   <div style="height:220px; display:flex; align-items:center; justify-content:center;
               overflow:hidden; border-radius:8px; background:#fff;
               box-shadow:0 3px 6px rgba(0,0,0,0.08);">
-    <img src="../images/projects/Naver_boostcamp/Trash_EDA_1_3.png"
+    <img loading="lazy" alt="Waste detection data analysis 1 3" src="/images/projects/Naver_boostcamp/Trash_EDA_1_3.png"
          style="width:100%; height:100%; object-fit: contain;">
   </div>
 
@@ -198,7 +200,7 @@ Removing misleading samples consistently improved generalization, while indiscri
   <div style="height:220px; display:flex; align-items:center; justify-content:center;
               overflow:hidden; border-radius:8px; background:#fff;
               box-shadow:0 3px 6px rgba(0,0,0,0.08);">
-    <img src="../images/projects/Naver_boostcamp/Trash_EDA_2_1.png"
+    <img loading="lazy" alt="Waste detection data analysis 2 1" src="/images/projects/Naver_boostcamp/Trash_EDA_2_1.png"
          style="width:100%; height:100%; object-fit: contain;">
   </div>
 
@@ -206,7 +208,7 @@ Removing misleading samples consistently improved generalization, while indiscri
   <div style="height:220px; display:flex; align-items:center; justify-content:center;
               overflow:hidden; border-radius:8px; background:#fff;
               box-shadow:0 3px 6px rgba(0,0,0,0.08);">
-    <img src="../images/projects/Naver_boostcamp/Trash_EDA_2_2.png"
+    <img loading="lazy" alt="Waste detection data analysis 2 2" src="/images/projects/Naver_boostcamp/Trash_EDA_2_2.png"
          style="width:100%; height:100%; object-fit: contain;">
   </div>
 
@@ -214,7 +216,7 @@ Removing misleading samples consistently improved generalization, while indiscri
   <div style="height:220px; display:flex; align-items:center; justify-content:center;
               overflow:hidden; border-radius:8px; background:#fff;
               box-shadow:0 3px 6px rgba(0,0,0,0.08);">
-    <img src="../images/projects/Naver_boostcamp/Trash_EDA_2_3.png"
+    <img loading="lazy" alt="Waste detection data analysis 2 3" src="/images/projects/Naver_boostcamp/Trash_EDA_2_3.png"
          style="width:100%; height:100%; object-fit: contain;">
   </div>
 
@@ -222,7 +224,7 @@ Removing misleading samples consistently improved generalization, while indiscri
   <div style="height:220px; display:flex; align-items:center; justify-content:center;
               overflow:hidden; border-radius:8px; background:#fff;
               box-shadow:0 3px 6px rgba(0,0,0,0.08);">
-    <img src="../images/projects/Naver_boostcamp/Trash_EDA_2_3.png"
+    <img loading="lazy" alt="Waste detection data analysis 2 3" src="/images/projects/Naver_boostcamp/Trash_EDA_2_3.png"
          style="width:100%; height:100%; object-fit: contain;">
   </div>
 
@@ -230,7 +232,7 @@ Removing misleading samples consistently improved generalization, while indiscri
   <div style="height:220px; display:flex; align-items:center; justify-content:center;
               overflow:hidden; border-radius:8px; background:#fff;
               box-shadow:0 3px 6px rgba(0,0,0,0.08);">
-    <img src="../images/projects/Naver_boostcamp/Trash_EDA_3_1.png"
+    <img loading="lazy" alt="Waste detection data analysis 3 1" src="/images/projects/Naver_boostcamp/Trash_EDA_3_1.png"
          style="width:100%; height:100%; object-fit: contain;">
   </div>
 
@@ -238,7 +240,7 @@ Removing misleading samples consistently improved generalization, while indiscri
   <div style="height:220px; display:flex; align-items:center; justify-content:center;
               overflow:hidden; border-radius:8px; background:#fff;
               box-shadow:0 3px 6px rgba(0,0,0,0.08);">
-    <img src="../images/projects/Naver_boostcamp/Trash_EDA_3_2.png"
+    <img loading="lazy" alt="Waste detection data analysis 3 2" src="/images/projects/Naver_boostcamp/Trash_EDA_3_2.png"
          style="width:100%; height:100%; object-fit: contain;">
   </div>
 
@@ -254,7 +256,7 @@ Removing misleading samples consistently improved generalization, while indiscri
 <br>
 You can find the detailed experimental results below.
 <iframe
-  src="https://wandb.ai/leejken530-kyungpook-national-university/recycling/reports/curves/Recall-Confidence(B)?embed=true"
+  title="Recall and confidence" loading="lazy" src="https://wandb.ai/leejken530-kyungpook-national-university/recycling/reports/curves/Recall-Confidence(B)?embed=true"
   width="100%"
   height="600"
   frameborder="0"
@@ -278,7 +280,7 @@ You can find the detailed experimental results below.
     background: #fff;
     box-shadow: 0 3px 6px rgba(0,0,0,0.08);
   ">
-    <img src="../images/projects/Naver_boostcamp/Trash_result_1.png"
+    <img loading="lazy" alt="Waste detection result 1" src="/images/projects/Naver_boostcamp/Trash_result_1.png"
          style="width:100%; height:100%; object-fit: contain;">
   </div>
 
@@ -286,7 +288,7 @@ You can find the detailed experimental results below.
   <div style="height:220px; display:flex; align-items:center; justify-content:center;
               overflow:hidden; border-radius:8px; background:#fff;
               box-shadow:0 3px 6px rgba(0,0,0,0.08);">
-    <img src="../images/projects/Naver_boostcamp/Trash_result_2.png"
+    <img loading="lazy" alt="Waste detection result 2" src="/images/projects/Naver_boostcamp/Trash_result_2.png"
          style="width:100%; height:100%; object-fit: contain;">
   </div>
 
@@ -294,7 +296,7 @@ You can find the detailed experimental results below.
   <div style="height:220px; display:flex; align-items:center; justify-content:center;
               overflow:hidden; border-radius:8px; background:#fff;
               box-shadow:0 3px 6px rgba(0,0,0,0.08);">
-    <img src="../images/projects/Naver_boostcamp/Trash_result_3.png"
+    <img loading="lazy" alt="Waste detection result 3" src="/images/projects/Naver_boostcamp/Trash_result_3.png"
          style="width:100%; height:100%; object-fit: contain;">
   </div>
 
@@ -302,7 +304,7 @@ You can find the detailed experimental results below.
   <div style="height:220px; display:flex; align-items:center; justify-content:center;
               overflow:hidden; border-radius:8px; background:#fff;
               box-shadow:0 3px 6px rgba(0,0,0,0.08);">
-    <img src="../images/projects/Naver_boostcamp/Trash_result_4.png"
+    <img loading="lazy" alt="Waste detection result 4" src="/images/projects/Naver_boostcamp/Trash_result_4.png"
          style="width:100%; height:100%; object-fit: contain;">
   </div>
 </div>
@@ -315,11 +317,11 @@ You can find the detailed experimental results below.
 
 ### 3. Data-Centric: Multilingual Receipt OCR
 👉 [Code](https://github.com/2JAE22/datacentric-cv-02)
-👉 [Report](../images/projects/Naver_boostcamp/DataCentricOCR_WrapupReport.pdf)
+👉 [Report](/images/projects/Naver_boostcamp/DataCentricOCR_WrapupReport.pdf)
 
 <div style="
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 24px;
   margin: 24px 0;
 ">
@@ -336,7 +338,7 @@ You can find the detailed experimental results below.
       box-shadow: 0 4px 6px rgba(0,0,0,0.1);
       background: #fff;
     ">
-      <img src="../images/projects/Naver_boostcamp/DataCentric_Example1.jpg"
+      <img src="/images/projects/Naver_boostcamp/DataCentric_Example1.jpg"
            alt="OCR Example1"
            style="
              width: 100%;
@@ -365,7 +367,7 @@ You can find the detailed experimental results below.
       box-shadow: 0 4px 6px rgba(0,0,0,0.1);
       background: #fff;
     ">
-      <img src="../images/projects/Naver_boostcamp/DataCentric_Example2.jpg"
+      <img src="/images/projects/Naver_boostcamp/DataCentric_Example2.jpg"
            alt="OCR Example2"
            style="
              width: 100%;
@@ -396,6 +398,8 @@ You can find the detailed experimental results below.
 
 * **Performance Comparison (Before vs. After Ensemble)**
 
+<div class="table-wrap" tabindex="0" role="region" aria-label="Comparison of receipt OCR results" markdown="1">
+
 | Stage      | Model / Setting          | Epoch | Precision | Recall    | F1 Score                                   | Key Configuration                                                    |
 | ---------- | ------------------------ | ----- | --------- | --------- | ------------------------------------------ | -------------------------------------------------------------------- |
 | **Before** | Version 1                | 150   | –         | –         | –                                          | translate (50%), salt & pepper (50%), add line (50%)                 |
@@ -403,6 +407,8 @@ You can find the detailed experimental results below.
 |            | Version 3                | 150   | 0.5503    | 0.5088    | 0.5288                                     | translate (50%), salt & pepper (35%), gaussian (35%), add line (50%) |
 |            | Version 4                | 150   | 0.6855    | 0.6681    | 0.6767                                     | rotate 90°                                                           |
 | **After**  | **Final Ensemble Model** | –     | **0.81+** | **0.80+** | **0.8100 (Public)** / **0.8078 (Private)** | Hard Voting Ensemble (Optimized IoU & Vote Thresholds)               |
+
+</div>
 
 * **Summary**
 
@@ -416,10 +422,10 @@ You can find the detailed experimental results below.
 
 ### 4. Bone Segmentation
 👉 [Code](https://github.com/2JAE22/semanticsegmentation-cv-16-lv3)
-👉 [Report](../images/projects/Naver_boostcamp/HandBone_Image Segmentation_WrapupReport.pdf)
+👉 [Report](/images/projects/Naver_boostcamp/HandBone_Image%20Segmentation_WrapupReport.pdf)
 
 <div style="text-align:center; margin: 24px 0;">
-  <img src="../images/projects/Naver_boostcamp/Handbone_Example.gif"
+  <img src="/images/projects/Naver_boostcamp/Handbone_Example.gif"
        alt="Commemorative Animated GIF"
        style="max-width: 800px; width:100%; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.08);">
   <p style="font-size:0.9rem; color:#555; margin-top:8px;">
@@ -438,7 +444,7 @@ You can find the detailed experimental results below.
     * **Hyperparameter Tuning**: Optimized Image Size and Epochs using WandB Sweeps.
 
 * **📊 Result**:
-![HandBone Result](../images/projects/Naver_boostcamp/HandBone_Result_1.png)
+![HandBone Result](/images/projects/Naver_boostcamp/HandBone_Result_1.png)
 
 Finally, the best result was obtained <strong>by combining high-resolution inputs with attention-enhanced decoding and a soft ensemble strategy</strong>, achieving a <strong>Dice score of 0.9751</strong> on the test set.
 
@@ -454,7 +460,7 @@ Finally, the best result was obtained <strong>by combining high-resolution input
 ">
 
   <figure style="text-align:center;">
-    <img src="../images/projects/Naver_boostcamp/Commemorative_Photos1.jpg"
+    <img src="/images/projects/Naver_boostcamp/Commemorative_Photos1.jpg"
          alt="Commemorative Photo 1"
          style="width:100%; max-width:320px; aspect-ratio:4/5;
                 object-fit:cover; border-radius:10px;">
@@ -464,7 +470,7 @@ Finally, the best result was obtained <strong>by combining high-resolution input
   </figure>
 
   <figure style="text-align:center;">
-    <img src="../images/projects/Naver_boostcamp/Commemorative_Photos2.jpg"
+    <img src="/images/projects/Naver_boostcamp/Commemorative_Photos2.jpg"
          alt="Commemorative Photo 2"
          style="width:100%; max-width:320px; aspect-ratio:4/5;
                 object-fit:cover; border-radius:10px;">

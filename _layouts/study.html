@@ -1,0 +1,17 @@
+{% include locale.html %}<!doctype html>
+<html lang="{{ lang }}" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="/projects/CV/Video-to-BackgroundMusic/utils/Video-to-BackgroundMusic/css/bulma.min.css">
+  <link rel="stylesheet" href="/projects/CV/Video-to-BackgroundMusic/utils/Video-to-BackgroundMusic/css/index.css">
+  <link rel="stylesheet" href="/projects/CV/Video-to-BackgroundMusic/utils/Video-to-BackgroundMusic/css/style.css">
+  {% include site-head.html %}
+</head>
+<body class="video-study">
+  <header class="study-header">
+    <a href="{{ root }}/projects/V2M">← {% if lang == 'ko' %}프로젝트 소개{% else %}Project overview{% endif %}</a>
+    {% include preferences.html %}
+  </header>
+{{ content }}
+</body>
+</html>

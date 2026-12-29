@@ -1,0 +1,28 @@
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="{{ site.data.settings.basic_settings.favicon_image | relative_url }}">
+<title>{{ page.title | escape }} – {{ brand }}</title>
+<meta name="description" content="{{ page.description | strip_html | escape }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+{% if page.ko_url %}
+<link rel="alternate" hreflang="en" href="{{ page.en_url | absolute_url }}">
+<link rel="alternate" hreflang="ko" href="{{ page.ko_url | absolute_url }}">
+<link rel="alternate" hreflang="x-default" href="{{ page.en_url | absolute_url }}">
+{% endif %}
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:locale" content="{% if lang == 'ko' %}ko_KR{% else %}en_US{% endif %}">
+<meta property="og:title" content="{{ page.title | escape }} – {{ brand }}">
+<meta property="og:description" content="{{ page.description | strip_html | escape }}">
+<meta property="og:image" content="{{ page.featured_image | absolute_url }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ page.title | escape }} – {{ brand }}">
+<meta name="twitter:description" content="{{ page.description | strip_html | escape }}">
+<meta name="twitter:image" content="{{ page.featured_image | absolute_url }}">
+<script>
+  try {
+    if (localStorage.getItem('jaegun-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+  } catch (_) {}
+</script>
+<link rel="stylesheet" href="{{ '/css/preferences.css' | relative_url }}">
+<script src="{{ '/js/preferences.js' | relative_url }}" defer></script>

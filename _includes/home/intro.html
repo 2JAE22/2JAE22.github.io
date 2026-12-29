@@ -1,0 +1,15 @@
+<h2 class="h1 greeting" id="printhello-world" lang="en">📌print(“Hello World!”)</h2>
+<div class="intro">
+  <img class="portrait" src="/images/about/profile_image2.png" alt="{{ page.title }}" width="354" height="472">
+  {% if lang == "en" %}
+  <div>
+    <p>👋 Hi! I’m Jaegun Lee. In 2026, I earned my master’s at <a href="https://www.knu.ac.kr/wbbs/wbbs/main/main.action">KNU</a> and started a new job. With <a href="https://janghoonchoi.github.io/">Prof. Janghoon Choi</a> at the <a href="https://sites.google.com/view/knu-vilab">Computer Vision Lab</a>, I studied how reinforcement learning can improve text-to-image models.</p>
+    <p class="work">I built <strong>Free Highlighter AI</strong> to make it easier to find key passages when I revisit a paper. I can open an arXiv PDF in Chrome and mark the research question, methods, and results in different colors. I also built a tool that turns selected passages into <strong>Instagram slides</strong> and <strong>narrated videos</strong> that follow the PDF.</p>
+  </div>
+  {% else %}
+  <div>
+    <p>👋 안녕하세요. 이재건입니다. 2026년에 <a href="https://data.knu.ac.kr/">경북대학교 데이터사이언스대학원</a>에서 석사 학위를 받고 취업했습니다. <a href="https://sites.google.com/view/knu-vilab">컴퓨터 비전 연구실</a>에서 <a href="https://janghoonchoi.github.io/">최장훈 교수님</a>의 지도로 강화학습으로 이미지 생성 모델의 성능을 높이는 방법을 연구했습니다.</p>
+    <p class="work">논문을 다시 읽을 때 중요한 대목을 빨리 찾고 싶어 <strong>Free Highlighter AI</strong>를 만들었습니다. Chrome에서 arXiv PDF를 열면 연구 문제와 방법, 결과를 서로 다른 색으로 표시할 수 있습니다. 고른 문단을 <strong>인스타그램 카드</strong>와 <strong>PDF 해설 영상</strong>으로 만드는 작업도 자동화했습니다.</p>
+  </div>
+  {% endif %}
+</div>

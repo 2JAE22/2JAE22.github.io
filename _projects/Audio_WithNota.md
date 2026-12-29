@@ -1,18 +1,21 @@
 ---
-title: Audio Language Model Lightweight Project
-featured_image: "images/projects/Audio_WithNota/Audio_Overview_2.png"
+title: "Compressing an audio language model"
+title_ko: "오디오 언어 모델 경량화"
+description: "A Boostcamp project to cut memory use and latency in speech recognition and audio captioning."
+description_ko: "음성 인식과 오디오 캡셔닝 모델의 메모리 사용량과 응답 시간을 줄인 부스트캠프 프로젝트입니다."
+featured_image: "/images/projects/Audio_WithNota/Audio_Overview_2.png"
 start_date: '2025-01-02'
 end_date: '2025-02-12'
 last_modified_at: '2026-01-09 22:00:00'
 ---
-![Overview](../images/projects/Audio_WithNota/Audio_Overview_2.png)
+![Overview](/images/projects/Audio_WithNota/Audio_Overview_2.png)
 <p align="center" style="font-size:0.9em; color:#555;">
   <b> Overview of the proposed model architecture.</b>
 </p>
 
 👉 [Code](https://github.com/boostcampaitech7/level4-cv-finalproject-hackathon-cv-16-lv3/tree/main)
 <br>
-👉 [Report](../images/projects/Audio_WithNota/Audio_Report.pdf)
+👉 [Report](/images/projects/Audio_WithNota/Audio_Report.pdf)
 
 
 
@@ -35,13 +38,13 @@ The overall architecture of the redesigned model is illustrated below.
 <!-- 예시: 동일 높이 220px, 비율 유지 -->
 <div style="
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   gap: 18px;
   margin: 28px 0;
 ">
 
   <figure style="margin:0; text-align:center;">
-    <img src="../images/projects/Audio_WithNota/Audio_Method_1.png"
+    <img src="/images/projects/Audio_WithNota/Audio_Method_1.png"
          alt="Overall architecture of the proposed audio-language model"
          style="
            width:100%;
@@ -56,7 +59,7 @@ The overall architecture of the redesigned model is illustrated below.
   </figure>
 
   <figure style="margin:0; text-align:center;">
-    <img src="../images/projects/Audio_WithNota/Audio_Method_2.png"
+    <img src="/images/projects/Audio_WithNota/Audio_Method_2.png"
          alt="Lightweight optimization strategies applied to the model"
          style="
            width:100%;
@@ -71,7 +74,7 @@ The overall architecture of the redesigned model is illustrated below.
   </figure>
 
   <figure style="margin:0; text-align:center;">
-    <img src="../images/projects/Audio_WithNota/Audio_Method_3.png"
+    <img src="/images/projects/Audio_WithNota/Audio_Method_3.png"
          alt="Final deployed model configuration"
          style="
            width:100%;
@@ -111,7 +114,7 @@ These augmentations help the model generalize across diverse audio conditions wi
 ### (1) Encoder & Decoder
 <div style="
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 24px;
   margin: 24px 0;
 ">
@@ -128,7 +131,7 @@ These augmentations help the model generalize across diverse audio conditions wi
       box-shadow: 0 4px 6px rgba(0,0,0,0.1);
       background: #fff;
     ">
-      <img src="../images/projects/Audio_WithNota/Audio_Experiment_1.png"
+      <img src="/images/projects/Audio_WithNota/Audio_Experiment_1.png"
            alt="Encoder"
            style="
              width: 100%;
@@ -157,7 +160,7 @@ These augmentations help the model generalize across diverse audio conditions wi
       box-shadow: 0 4px 6px rgba(0,0,0,0.1);
       background: #fff;
     ">
-      <img src="../images/projects/Audio_WithNota/Audio_Experiment_2.png"
+      <img src="/images/projects/Audio_WithNota/Audio_Experiment_2.png"
            alt="Decoder "
            style="
              width: 100%;
@@ -184,7 +187,7 @@ Removing BEATs reduced latency but severely degraded ASR, while EAT showed abnor
 
 <div style="
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 24px;
   margin: 24px 0;
 ">
@@ -201,7 +204,7 @@ Removing BEATs reduced latency but severely degraded ASR, while EAT showed abnor
       box-shadow: 0 4px 6px rgba(0,0,0,0.1);
       background: #fff;
     ">
-      <img src="../images/projects/Audio_WithNota/Audio_Experiment_3.png"
+      <img src="/images/projects/Audio_WithNota/Audio_Experiment_3.png"
            alt="Encoder"
            style="
              width: 100%;
@@ -230,7 +233,7 @@ Removing BEATs reduced latency but severely degraded ASR, while EAT showed abnor
       box-shadow: 0 4px 6px rgba(0,0,0,0.1);
       background: #fff;
     ">
-      <img src="../images/projects/Audio_WithNota/Audio_Experiment_4.png"
+      <img src="/images/projects/Audio_WithNota/Audio_Experiment_4.png"
            alt="Decoder "
            style="
              width: 100%;
@@ -262,9 +265,8 @@ Compared to the 3B lightweight SALMONN model provided by NOTA, the final model i
 ## Demo 
 
 <p align="center">
-  <img src="images/projects/Audio_WithNota/audio_demo.gif" alt="Audio Language Model Demo" style="max-width: 1080px; border-radius: 8px; box-shadow:0 4px 12px rgba(0,0,0,0.10);" />
+  <img src="/images/projects/Audio_WithNota/Audio_demo.gif" loading="lazy" alt="Audio Language Model Demo" style="max-width: 1080px; border-radius: 8px; box-shadow:0 4px 12px rgba(0,0,0,0.10);" />
 </p>
 <p align="center" style="font-size:0.95em; color:#555;">
   <b>Demo:</b> Example of the AI model analyzing and responding to audio input based on a given prompt.
 </p>
-

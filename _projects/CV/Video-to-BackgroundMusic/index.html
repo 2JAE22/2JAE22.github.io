@@ -1,42 +1,43 @@
-<html>
-<head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <title>Video-to-Background Music</title>
-    
-    <!-- CSS 파일 연결 -->
-    <link rel="stylesheet" href="./utils/Video-to-BackgroundMusic/css/bulma.min.css">
-    <link rel="stylesheet" href="./utils/Video-to-BackgroundMusic/css/bulma-carousel.min.css">
-    <link rel="stylesheet" href="./utils/Video-to-BackgroundMusic/css/index.css">
-    <link rel="stylesheet" href="./utils/Video-to-BackgroundMusic/css/style.css">
-    
-    <!-- JavaScript 파일 연결 -->
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-    <script src="./utils/Video-to-BackgroundMusic/js/bulma-carousel.min.js"></script>
-    <script src="./utils/Video-to-BackgroundMusic/js/index.js"></script>
-</head>
-
-<body>
-    <div class="content">
-        <h1><strong>Video-to-BackgroundMusic: End-to-End Framework</strong></h1>
-        <p style="text-align: center; font-weight: bold; font-size: 1.6em">Automatic Captioning and Music Generation for Video Content</p>
+---
+layout: study
+permalink: /projects/CV/Video-to-BackgroundMusic/
+standalone: true
+title: Video-to-BackgroundMusic
+title_ko: 영상 설명과 배경음악 자동 생성
+description: Seven comparisons from our ASK 2025 paper on automatic captioning and background music for video.
+description_ko: ASK 2025에서 발표한 영상 캡셔닝과 배경음악 생성 연구의 일곱 가지 비교 예시입니다.
+featured_image: /projects/CV/Video-to-BackgroundMusic/image/V2M_5.png
+clips:
+  - [bf_frightening_cutting, af_frightening_cutting]
+  - [crying_cutting, crying_output_cutting]
+  - [fresh, fresh_output]
+  - [frightening2_cutting, frightening2_output_cutting]
+  - [urgent, urgent_output]
+  - [excited, excited_final_output]
+  - [motocycle, motocycle_final_output]
+---
+{% include locale.html %}
+<div class="content">
+        <h1><strong>{% if lang == 'ko' %}영상에서 배경음악까지{% else %}Video-to-BackgroundMusic: End-to-End Framework{% endif %}</strong></h1>
+        <p style="text-align: center; font-weight: bold; font-size: 1.6em">{% if lang == 'ko' %}영상 콘텐츠의 설명문과 배경음악 자동 생성{% else %}Automatic Captioning and Music Generation for Video Content{% endif %}</p>
         
         <!-- 저자 정보 -->
         <div class="authors-container">
           <div class="author">
-              <p id="authors">
-                  <a href="https://github.com/2JAE22"><b>이재건</b></a>
+              <p class="authors">
+                  <a href="https://github.com/2JAE22"><b>{% if lang == 'ko' %}이재건{% else %}Jaegun Lee{% endif %}</b></a>
                   <br>
               </p>
           </div>
           <div class="author">
-              <p id="authors">
-                  <a href="https://github.com/KwonTaeJunDS"><b>권태준</b></a>
+              <p class="authors">
+                  <a href="https://github.com/KwonTaeJunDS"><b>{% if lang == 'ko' %}권태준{% else %}Taejun Kwon{% endif %}</b></a>
                   <br>
               </p>
           </div>
           <div class="author">
-            <p id="authors">
-                <a href="https://janghoonchoi.github.io/"><b>최장훈</b></a>
+            <p class="authors">
+                <a href="https://janghoonchoi.github.io/"><b>{% if lang == 'ko' %}최장훈{% else %}Janghoon Choi{% endif %}</b></a>
                 <br>
             </p>
         </div>
@@ -45,14 +46,14 @@
 
         <!-- 링크 -->
         <div class="links-container">
-          <a href="pdf/final_kb_univ_paper.pdf" target="_blank" class="project-link">
-              <b>[Paper]</b>
+          <a href="/projects/CV/Video-to-BackgroundMusic/pdf/final_kb_univ_paper.pdf" target="_blank" rel="noopener" class="project-link">
+              <b>{% if lang == 'ko' %}[논문]{% else %}[Paper]{% endif %}</b>
           </a>
-          <a href="https://github.com/2JAE22/Video-to-BackgroundMusic" target="_blank" class="project-link">
-              <b>[Code]</b>
+          <a href="https://github.com/2JAE22/Video-to-BackgroundMusic" target="_blank" rel="noopener" class="project-link">
+              <b>{% if lang == 'ko' %}[코드]{% else %}[Code]{% endif %}</b>
           </a>
-          <a href="https://2jae22.github.io/projects/CV/Video-to-BackgroundMusic/" target="_blank" class="project-link">
-              <b>[Project Page]</b>
+          <a href="{{ root }}/projects/V2M" target="_blank" rel="noopener" class="project-link">
+              <b>{% if lang == 'ko' %}[프로젝트 소개]{% else %}[Project Page]{% endif %}</b>
           </a>
       </div>
       
@@ -61,173 +62,42 @@
 
     <!-- Abstract -->
     <div class="content">
-        <h2 style="text-align:center;"><b>Abstract</b></h2>
+        <h2 style="text-align:center;"><b>{% if lang == 'ko' %}초록{% else %}Abstract{% endif %}</b></h2>
         <p>
-          본 논문에서는 비디오 콘텐츠에 대한 자동 캡셔닝과 그에 맞는 배경음악 생성을 위한 통합 프레임워크를 제안한다. 우리의 접근 방식은 최첨단 비디오 이해 모델인 VideoLLaMA3와 텍스트 기반 음악 생성 모델인 YuE를 결합하여 비디오의 시각적 내용을 분석하고 이에 적합한 배경음악을 자동으로 생성한다. 제안된 워크플로우는 입력 비디오를 VideoLLaMA3 모델에 전달하여 비디오의 내용, 분위기, 감정을 설명하는 캡션을 생성하고, 이 캡션을 YuE 모델에 입력하여 비디오의 시각적 내용과 조화를 이루는 배경음악을 생성한다. 다양한 장르와 분위기의 비디오에 대한 실험 결과, 우리의 프레임워크는 비디오 내용에 적합한 고품질 배경음악을 생성할 수 있음을 보여주었다. 이 연구는 비디오 콘텐츠 제작, 자동 멀티미디어 콘텐츠 생성, 그리고 접근성 향상을 위한 응용 프로그램에 기여할 수 있다.
+          {% if lang == 'ko' %}영상의 분위기에 맞는 배경음악을 만들기 위해 두 모델을 연결했습니다. VideoLLaMA3가 화면의 내용과 분위기, 감정을 문장으로 설명하면 YuE가 이 설명을 바탕으로 음악을 생성합니다. 장르와 분위기가 다른 영상으로 결과를 비교했습니다.{% else %}We connected two models to generate background music for video. VideoLLaMA3 describes the scene, mood and emotion in words. YuE uses that caption to generate music. We compared the results across different video genres and moods.{% endif %}
         </p>
     </div>
 
     <!-- Approach -->
     <div class="content">
-        <h2 style="text-align:center;"><b>Approach</b></h2>
+        <h2 style="text-align:center;"><b>{% if lang == 'ko' %}접근 방법{% else %}Approach{% endif %}</b></h2>
         <div style="text-align: center;">
-            <img src="./image/V2M_5.png" alt="V2M Architecture" style="max-width: 100%; height: auto;">
+            <img src="/projects/CV/Video-to-BackgroundMusic/image/V2M_5.png" alt="V2M Architecture" style="max-width: 100%; height: auto;">
         </div>
         <p>
-            이 시스템은 입력 비디오의 내용을 이해하여 가장 어울리는 배경음악을 자동으로 생성하고 삽입하는 Video-to-Music 파이프라인
+            {% if lang == 'ko' %}비디오에서 영상 설명문을 추출하고, 설명문으로 음악을 생성한 뒤 원본 영상과 결합합니다.{% else %}The pipeline extracts a description from the source video, generates a soundtrack from the description and pairs it with the original frames.{% endif %}
         </p>
     </div>
 
 
-    <!-- 비디오 섹션 -->
+
     <div class="content">
-      <h2><b>데모 비디오</b></h2>
-      <div class="t">
-          <ul>
-              <li>원본 비디오
-                  <div class="center-video">
-                      <video width="384" height="240" controls>
-                          <source src="../Video-to-BackgroundMusic/video/original/bf_frightening_cutting.mp4" type="video/mp4">
-                      </video>
-                  </div>
-              </li>
-              <li>결과 비디오
-                  <div class="center-video">
-                      <video width="384" height="240" controls>
-                          <source src="../Video-to-BackgroundMusic/video/output/af_frightening_cutting.mp4" type="video/mp4">
-                      </video>
-                  </div>
-              </li>
-          </ul>
-          <ul>
-            <li>
-                <div class="center-video">
-                    <video width="384" height="240" controls>
-                        <source src="../Video-to-BackgroundMusic/video/original/crying_cutting.mp4" type="video/mp4">
-                    </video>
-                </div>
-            </li>
-            <li>
-                <div class="center-video">
-                    <video width="384" height="240" controls>
-                        <source src="../Video-to-BackgroundMusic/video/output/crying_output_cutting.mp4" type="video/mp4">
-                    </video>
-                </div>
-            </li>
-        </ul>
-        <ul>
-            <li>
-                <div class="center-video">
-                    <video width="384" height="240" controls>
-                        <source src="../Video-to-BackgroundMusic/video/original/fresh.mp4" type="video/mp4">
-                    </video>
-                </div>
-            </li>
-            <li>
-                <div class="center-video">
-                    <video width="384" height="240" controls>
-                        <source src="../Video-to-BackgroundMusic/video/output/fresh_output.mp4" type="video/mp4">
-                    </video>
-                </div>
-            </li>
-        </ul>
-        <ul>
-            <li>
-                <div class="center-video">
-                    <video width="384" height="240" controls>
-                        <source src="../Video-to-BackgroundMusic/video/original/frightening2_cutting.mp4" type="video/mp4">
-                    </video>
-                </div>
-            </li>
-            <li>
-                <div class="center-video">
-                    <video width="384" height="240" controls>
-                        <source src="../Video-to-BackgroundMusic/video/output/frightening2_output_cutting.mp4" type="video/mp4">
-                    </video>
-                </div>
-            </li>
-        </ul>
-        <ul>
-            <li>
-                <div class="center-video">
-                    <video width="384" height="240" controls>
-                        <source src="../Video-to-BackgroundMusic/video/original/urgent.mp4" type="video/mp4">
-                    </video>
-                </div>
-            </li>
-            <li>
-                <div class="center-video">
-                    <video width="384" height="240" controls>
-                        <source src="../Video-to-BackgroundMusic/video/output/urgent_output.mp4" type="video/mp4">
-                    </video>
-                </div>
-            </li>
-        </ul>
-        <ul>
-            <li>
-                <div class="center-video">
-                    <video width="384" height="240" controls>
-                        <source src="../Video-to-BackgroundMusic/video/original/excited.mp4" type="video/mp4">
-                    </video>
-                </div>
-            </li>
-            <li>
-                <div class="center-video">
-                    <video width="384" height="240" controls>
-                        <source src="../Video-to-BackgroundMusic/video/output/excited_final_output.mp4" type="video/mp4">
-                    </video>
-                </div>
-            </li>
-        </ul>
-        <ul>
-            <li>
-                <div class="center-video">
-                    <video width="384" height="240" controls>
-                        <source src="../Video-to-BackgroundMusic/video/original/motocycle.mp4" type="video/mp4">
-                    </video>
-                </div>
-            </li>
-            <li>
-                <div class="center-video">
-                    <video width="384" height="240" controls>
-                        <source src="../Video-to-BackgroundMusic/video/output/motocycle_final_output.mp4" type="video/mp4">
-                    </video>
-                </div>
-            </li>
-        </ul>
-        <!-- <ul>
-            <li>
-                <div class="center-video">
-                    <video width="384" height="240" controls>
-                        <source src="../Video-to-BackgroundMusic/video/original/bf_frightening_cutting.mp4" type="video/mp4">
-                    </video>
-                </div>
-            </li>
-            <li>
-                <div class="center-video">
-                    <video width="384" height="240" controls>
-                        <source src="../Video-to-BackgroundMusic/video/output/af_frightening_cutting.mp4" type="video/mp4">
-                    </video>
-                </div>
-            </li>
-        </ul>
-        <ul>
-            <li>
-                <div class="center-video">
-                    <video width="384" height="240" controls>
-                        <source src="../Video-to-BackgroundMusic/video/original/bf_frightening_cutting.mp4" type="video/mp4">
-                    </video>
-                </div>
-            </li>
-            <li>
-                <div class="center-video">
-                    <video width="384" height="240" controls>
-                        <source src="../Video-to-BackgroundMusic/video/output/af_frightening_cutting.mp4" type="video/mp4">
-                    </video>
-                </div>
-            </li>
-        </ul> -->
-      </div>
+      <h2><b>{% if lang == 'ko' %}시연 영상{% else %}Video examples{% endif %}</b></h2>
+      {% for pair in page.clips %}
+        <div class="video-pair">
+          <div>
+            <p>{% if lang == 'ko' %}원본 영상{% else %}Original{% endif %} {{ forloop.index }}</p>
+            <video controls preload="none" playsinline width="384" height="240" aria-label="{% if lang == 'ko' %}원본 영상{% else %}Original{% endif %} {{ forloop.index }}">
+              <source src="/projects/CV/Video-to-BackgroundMusic/video/original/{{ pair[0] }}.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div>
+            <p>{% if lang == 'ko' %}결과 영상{% else %}Result{% endif %} {{ forloop.index }}</p>
+            <video controls preload="none" playsinline width="384" height="240" aria-label="{% if lang == 'ko' %}결과 영상{% else %}Result{% endif %} {{ forloop.index }}">
+              <source src="/projects/CV/Video-to-BackgroundMusic/video/output/{{ pair[1] }}.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
   </div>
-</body>
-</html>

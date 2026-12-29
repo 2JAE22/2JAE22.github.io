@@ -1,0 +1,6 @@
+{% assign files = include.files | split: '|' %}
+<div class="evidence">
+  {% for file in files %}
+    <img loading="lazy" src="/images/{{ include.folder }}/{{ file | uri_escape }}" alt="{{ include.caption | escape }}{% if files.size > 1 %} {{ forloop.index }}{% endif %}">
+  {% endfor %}
+</div>

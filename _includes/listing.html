@@ -1,0 +1,37 @@
+<section class="hero">
+  <div class="hero__image" style="background-image:url('{{ page.featured_image | relative_url }}')">
+    <div class="hero__overlay"></div>
+  </div>
+  <div class="wrap">
+    <h1>{{ page.title | escape }}</h1>
+    <p>{{ page.description }}</p>
+    {% include socials.html %}
+  </div>
+</section>
+<section class="listing">
+  <div class="wrap">
+    {% for item in items %}
+      {% assign href = item.url | prepend: root | relative_url %}
+      <article class="post{% if item.category %} recent-work{% endif %}">
+        <div class="post__image-wrap">
+          <a href="{{ href }}" tabindex="-1" aria-hidden="true"><div class="post__image" style="background-image:url('{{ item.featured_image | relative_url }}')"></div></a>
+        </div>
+        <div class="post__content-wrap">
+          <div class="post__content">
+            <h2 class="post__title"><a href="{{ href }}">{% if lang == "ko" %}{{ item.title_ko | escape }}{% else %}{{ item.title | escape }}{% endif %}</a></h2>
+            <p class="post__subtitle">
+              {% if item.prize %}
+                {% if lang == 'ko' %}{{ item.date | date: "%Y년 %-m월" }} · {{ item.prize_ko }}{% else %}{{ item.date | date: "%b %Y" }} · {{ item.prize }}{% endif %}
+              {% elsif item.category %}
+                {{ item.year }} · {{ item.category[lang] }}
+              {% else %}
+                {{ item.start_date | date: "%Y.%m.%d" }} – {{ item.end_date | date: "%Y.%m.%d" }}
+              {% endif %}
+            </p>
+            <p class="post__description">{% if lang == "ko" %}{{ item.description_ko }}{% else %}{{ item.description }}{% endif %}</p>
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>

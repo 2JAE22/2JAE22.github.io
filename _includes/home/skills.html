@@ -1,0 +1,9 @@
+<h2 id="technical-skills">📌{% if lang == 'ko' %}기술{% else %}Technical Skills{% endif %}</h2>
+<h4>{% if lang == 'ko' %}언어와 도구{% else %}Languages and tools{% endif %}</h4>
+<div class="skill-badges">
+  {% for badge in site.data.skills %}
+    <span style="background-color:#{{ badge.color }};color:{{ badge.ink | default: 'white' }}">{% if badge.icon %}<i class="fa-brands fa-{{ badge.icon }}" aria-hidden="true"></i> {% endif %}{{ badge.label }}</span>
+  {% endfor %}
+</div>
+<h4>{% if lang == 'ko' %}알고리즘과 문제 풀이{% else %}Algorithms and Problem Solving{% endif %}</h4>
+<ul><li><a href="https://www.acmicpc.net/user/leejken530">Baekjoon Online Judge</a></li><li><a href="https://solved.ac/profile/leejken530">solved.ac</a></li></ul>

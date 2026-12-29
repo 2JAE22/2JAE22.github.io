@@ -1,0 +1,31 @@
+---
+layout: default
+---
+{% include locale.html %}
+{% assign is_award = false %}
+{% if page.prize %}{% assign is_award = true %}{% endif %}
+<section class="hero hero--single">
+  <div class="hero__image{% if page.category %} project-art{% endif %}" style="background-image:url('{{ page.featured_image | relative_url }}')">
+    <div class="hero__overlay"></div>
+  </div>
+  <div class="wrap">
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.category %}
+      <p>{{ page.year }} · {{ page.category[lang] }}</p>
+    {% else %}
+      <p>{% if lang == 'ko' %}프로젝트 기간{% else %}Project duration{% endif %}　{{ page.start_date | date: "%Y.%m.%d" }} – {{ page.end_date | date: "%Y.%m.%d" }}</p>
+      {% if is_award %}<p>{% if lang == 'ko' %}{{ page.prize_ko }}{% else %}{{ page.prize }}{% endif %}</p>
+      {% elsif page.last_modified_at %}<p>{% if lang == 'ko' %}마지막 수정일 {{ page.last_modified_at | date: "%Y년 %-m월 %-d일" }}{% else %}Updated {{ page.last_modified_at | date: "%B %-d, %Y" }}{% endif %}</p>{% endif %}
+    {% endif %}
+  </div>
+</section>
+<section class="single">
+  <div class="wrap">
+    <article class="single-post entry">
+      {% if page.repo %}<p><a href="https://github.com/2JAE22/{{ page.repo }}"><i class="fa-brands fa-github" aria-hidden="true"></i> {% if lang == 'ko' %}GitHub에서 코드 보기{% else %}View on GitHub{% endif %}</a></p>{% endif %}
+      {{ content }}
+      <hr>
+      <p>{% if is_award %}<a href="{{ root }}/awards/">← {% if lang == 'ko' %}수상 목록{% else %}All awards{% endif %}</a>{% else %}<a href="{{ root }}/projects/">← {% if lang == 'ko' %}프로젝트 목록{% else %}All projects{% endif %}</a>{% endif %}</p>
+    </article>
+  </div>
+</section>

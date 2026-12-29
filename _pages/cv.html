@@ -1,0 +1,28 @@
+---
+permalink: /cv/
+title: Jaegun Lee
+title_ko: 이재건
+subtitle: Curriculum vitae
+subtitle_ko: 이력서
+description: Education, publications, projects and awards of Jaegun Lee.
+description_ko: 이재건의 학력, 논문, 프로젝트 및 수상 경력입니다.
+featured_image: /images/about/banner_image.jpg
+---
+{% include locale.html %}
+<div class="cv">
+  <p><a href="mailto:leejken530@knu.ac.kr">leejken530@knu.ac.kr</a> · <a href="https://github.com/2JAE22">GitHub</a> · <a href="{{ root }}/projects/">{% if lang == 'ko' %}프로젝트{% else %}Projects{% endif %}</a></p>
+  <button class="button button--medium print-cv" type="button">{% if lang == 'ko' %}인쇄 또는 PDF로 저장{% else %}Print or save as PDF{% endif %}</button>
+  {% include home/education.html %}
+  <h2>📌{% if lang == 'ko' %}주요 프로젝트{% else %}Selected Projects{% endif %}</h2>
+  {% assign recent = site.projects | where: "year", 2026 | sort: "order" %}
+  {% for item in recent limit: 6 %}
+  <p><a href="{{ root }}{{ item.url }}">{% if lang == "ko" %}{{ item.title_ko }}{% else %}{{ item.title }}{% endif %}</a>　{% if lang == "ko" %}{{ item.description_ko }}{% else %}{{ item.description }}{% endif %}</p>
+  {% endfor %}
+  {% include home/activities.html %}
+  {% include home/skills.html %}
+  <div class="cv-research">
+    <p class="print-heading">{{ page.title }}　·　leejken530@knu.ac.kr</p>
+    {% include home/publications.html %}
+    {% include home/awards.html %}
+  </div>
+</div>

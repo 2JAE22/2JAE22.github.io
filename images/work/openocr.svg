@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 560" font-family="Arial,sans-serif">
+<rect width="840" height="560" fill="#c8d9e0"/>
+<g transform="translate(82 66)">
+<rect width="674" height="430" rx="7" fill="#f5f8fa"/>
+<path d="M7 0H667Q674 0 674 7V65H0V7Q0 0 7 0" fill="#243c50"/>
+<text x="34" y="42" font-size="23" fill="#fff" font-weight="bold">OpenOCR Viewer</text>
+<rect x="30" y="90" width="287" height="308" fill="white" stroke="#d2d7d7"/>
+<text x="55" y="142" font-size="26" font-family="Georgia,serif" fill="#263442" font-weight="bold">Flow-Multi</text>
+<path stroke-width="6" stroke="#b2c1c8" d="M55 171h182M55 192h217M55 214h156M55 295h212M55 315h224M55 337h190M55 357h105"/>
+<rect x="48" y="232" width="240" height="44" rx="3" fill="#e2f0ff" stroke="#287fc9" stroke-width="2"/>
+<text x="55" y="260" fill="#15293e" font-family="Georgia,serif" font-size="21">Text-to-Image Generation</text>
+<text x="371" y="144" font-size="22" font-weight="bold" fill="#27364a">Recognized text</text>
+<path fill="none" stroke="#b5c0cb" stroke-width="5" d="M371 176h170M371 203h224M371 311h206M371 338h120"/>
+<path stroke="#287fc9" stroke-dasharray="5 4" d="M289 254H354" stroke-width="2"/>
+<rect x="354" y="232" width="294" height="44" rx="4" fill="#2272ac"/>
+<text x="370" y="261" font-size="21" fill="white">Text-to-Image Generation</text>
+</g>
+</svg>

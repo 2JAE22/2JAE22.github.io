@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 560" font-family="Arial,sans-serif">
+ <rect width="840" height="560" fill="#d1e3ec"/>
+ <rect x="61" y="74" width="718" height="412" rx="13" fill="#fff"/>
+ <g transform="translate(104 108)">
+  <path d="m2 23 7-21h27l7 21v14H2ZM3 23h12q5 11 13 0h15" fill="none" stroke="#2374a4" stroke-width="3"/>
+  <text x="61" y="29" font-size="28" font-weight="700" fill="#183149">Research inbox</text>
+  <g font-size="19" font-weight="600"><text y="89" fill="#2374a4">Papers</text><text x="124" y="89" fill="#6b7684">AI news</text><text x="246" y="89" fill="#6b7684">X</text></g>
+  <path stroke="#d4e0e5" stroke-width="2" d="M0 107h634M0 190h634M0 273h634"/>
+  <path stroke="#1d6b9c" stroke-width="4" d="M0 106h63"/>
+  <g stroke="#6697b3" stroke-width="2.6" fill="none" stroke-linejoin="round" id="doc">
+   <path d="M2 130h22l10 10v29H2Zm21 0v11h11M9 149h18M9 155h13"/>
+  </g><use href="#doc" y="83"/><use href="#doc" y="166"/>
+  <g fill="#293949" font-size="23" font-weight="bold"><text x="57" y="145">Flow-Multi</text><text x="57" y="228">SuperSmall-R1</text><text x="57" y="311">Small-Math-R1</text></g>
+  <g fill="#657484" font-size="17"><text x="57" y="170">Sensors · 2026</text><text x="57" y="253">JKSCI · 2025</text><text x="57" y="336">KCC · 2025</text></g>
+  <g font-size="18" fill="#34678b"><text x="500" y="157">KO / EN</text><text x="500" y="240">KO / EN</text><text x="500" y="323">KO / EN</text></g>
+ </g>
+</svg>

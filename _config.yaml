@@ -1,7 +1,7 @@
 site: 2JAE22 (Jaegun Lee)
 
-url: 
-baseurl: 
+url: "https://2jae22.github.io"
+baseurl: ""
 
 collections:
   pages:
@@ -16,7 +16,7 @@ collections:
     output: true
     permalink: /archives/:path
 
-  awards:                # ← 이 줄 추가
+  awards:
     output: true
     permalink: /awards/:path
 
@@ -44,6 +44,7 @@ defaults:
       type: "projects"
     values:
       layout: "project"
+      excerpt_separator: ""
   - 
     scope:
       path: ""
@@ -72,9 +73,14 @@ plugins:
   - jekyll-paginate
   - jekyll-sitemap
 
-paginate: 6
-paginate_path: "/blog/page:num/"
 
 future: true
 
 timezone: Asia/Seoul
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor
+  - github블로그_정리.txt
