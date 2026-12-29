@@ -1,34 +1,190 @@
 ---
-title: 한국방송통신대학교 데이터 분석 경진대회
-title_en: Korea National Open University Data Analysis Competition
-description: 대출 승인 예측에 각 변수가 얼마나 영향을 미쳤는지 보여 주는 분석 도구를 만들었습니다.
-description_en: I built a tool to show how each feature contributed to a loan approval prediction.
-prize: { ko: 우수상, en: Excellence Award }
+layout: award
+title: "2024 xAI-based Loan Screening Analysis"
+subtitle: "2024 xAI-based Loan Screening Analysis Project"
+start_date: 2023-12-20
+end_date: 2024-01-27
+featured_image: "images/awards/2024-01-27-xAI_Financial/xAI.png"
+published: true
 ---
-{% include locale.html %}
-{% assign folder = '/images/awards/2024-01-27-xAI_Financial' %}
-{% if lang == 'ko' %}
-## 모델이 판단한 이유 설명하기
 
-금융·인구통계 변수 19개가 담긴 600개 표본으로 XGBoost 분류기를 학습했습니다. [SHAP](https://arxiv.org/abs/1705.07874)을 이용해 데이터 전체에서 중요한 변수와 특정 예측에 영향을 준 변수를 따로 살펴봤습니다.
+## 🏆 Excellence Award(2nd)
+### 2024 Korea National University Statistical Competition
 
-각 변수를 다른 변수 조합에 추가할 때 모델 출력이 얼마나 바뀌는지 비교해 기여도를 구합니다. FastAPI로 입력값을 받아 예측과 기여도를 함께 보여 주도록 구현했습니다.
-{% else %}
-## Explaining a prediction
+<br/>
 
-I trained an XGBoost classifier on 600 observations with 19 financial and demographic features. [SHAP](https://arxiv.org/abs/1705.07874) helped me distinguish features that mattered across the dataset from those that influenced a specific prediction.
+## 📌 Problem Statement
+Traditional credit loan screening models often achieve reasonable predictive performance,but they suffer from a critical limitation: **lack of interpretability**.  
+In real-world financial decision-making, a model must not only predict approval or rejection, but also **clearly explain *why* such a decision was made** in order to ensure trust, fairness, and regulatory compliance.
 
-The method measures how much a feature changes the model output when added to different combinations of other features. I built a FastAPI endpoint that returns a prediction alongside its explanation.
-{% endif %}
+This project addresses the question:  
+<div style="background-color: #f8f9fa; border-left: 5px solid #007bff; padding: 15px; border-radius: 4px;">
+  <strong>Which factors does an AI model actually consider important when evaluating credit loan applications?</strong><br>
+</div>
 
-{% include gallery.html folder=folder files='xAI.png,xAI2.png' label='SHAP' %}
 
-{% if lang == 'ko' %}
-이 실험에서 기여도가 낮은 변수 여섯 개를 제외하자 정확도가 **82.11%에서 84.55%**로 올랐습니다.
-{% else %}
-Removing the six least influential features raised accuracy from **82.11% to 84.55%** in this experiment.
-{% endif %}
+<br/>
 
-<video controls preload="none" playsinline aria-label="{{ t.demo }}" src="{{ folder }}/xAI2.mp4" poster="{{ folder }}/xAI.png"></video>
+## 💡 Proposed Solution
+<div style="
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+  margin: 24px 0;
+">
 
-![{{ page.title }}]({{ folder }}/xAI3_photo.png)
+  <!-- Left image -->
+  <div style="text-align: center;">
+    <div style="
+      height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      background: #fff;
+    ">
+      <img src="../images/awards/2024-01-27-xAI_Financial/xAI.png"
+           alt="Global SHAP Analysis"
+           style="
+             width: 100%;
+             height: 100%;
+             object-fit: contain;
+           ">
+    </div>
+    <p style="
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: #555;
+    ">
+      Global SHAP feature importance for credit loan screening.
+    </p>
+  </div>
+
+  <!-- Right image -->
+  <div style="text-align: center;">
+    <div style="
+      height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      background: #fff;
+    ">
+      <img src="../images/awards/2024-01-27-xAI_Financial/xAI2.png"
+           alt="Local SHAP Explanation"
+           style="
+             width: 100%;
+             height: 100%;
+             object-fit: contain;
+           ">
+    </div>
+    <p style="
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: #555;
+    ">
+      Local SHAP explanation for an individual loan rejection case.
+    </p>
+  </div>
+
+</div>
+
+
+We propose an **Explainable AI (xAI)-driven loan screening framework** that combines:
+- A high-performance machine learning model for credit approval prediction, and
+- Post-hoc explainability techniques to interpret and validate the model’s decisions.
+
+By integrating **SHAP (SHapley Additive exPlanations)** [1] into the pipeline, the system provides both **global feature importance** and **individual-level decision explanations**, enabling transparent and reliable credit screening .
+The formal SHAP equation is as follows:
+
+
+$$
+\phi_i = \sum_{S \subseteq N \setminus \{i\}}
+\frac{|S|!\,(M-|S|-1)!}{M!}
+\Big[
+f_{S \cup \{i\}}(x_{S \cup \{i\}})
+-
+f_S(x_S)
+\Big]
+$$
+
+where
+
+- **$N$**: the set of all features  
+- **$S$**: a subset of features excluding feature $i$  
+- **$M$**: the total number of features  
+- **$f_S(x_S)$**: the model prediction using only features in $S$  
+- **$\phi_i$**: the SHAP value (contribution) of feature $i$  
+
+This formula defines a fair way to **distribute the model output among features**
+by averaging each feature’s marginal contribution over all possible feature subsets.
+
+Using SHAP, we can quantitatively explain how much each variable contributes to a
+specific prediction.
+
+
+
+
+<br/>
+
+## 🛠️ Technical Overview
+- **Dataset**:  
+  - 600 samples × 19 financial and demographic features  
+  - Features include age, income, credit history, employment status, loan amount, and loan term
+- **Model**:  
+  - XGBoost classifier for loan approval prediction
+- **Explainability**:  
+  - SHAP used instead of simple feature importance to capture non-linear feature interactions
+  - Global SHAP analysis to identify dominant decision factors
+  - Local SHAP analysis to explain individual rejection/approval cases
+- **Model Refinement**:  
+  - Identified low-impact features via SHAP
+  - Removed the bottom 6 least-informative features
+- **Deployment**:  
+  - Implemented a FastAPI-based inference server
+  - Supports new applicant data input and returns:
+    - Approval/rejection decision
+    - Visual explanation of contributing factors
+
+<br/>
+
+## 🎬 Results and Achievements
+<div style="display:flex; justify-content:center; margin:16px 0;">
+  <video controls preload="metadata"
+         src="../images/awards/2024-01-27-xAI_Financial/xAI2.mp4"
+         poster="../images/awards/2024-01-27-xAI_Financial/xAI.png"
+         style="width:80%; max-width:900px; border:1px solid #ddd; border-radius:10px;">
+  </video>
+</div>
+
+- **Model Performance Improvement**:
+  - Accuracy before feature removal: **82.11%**
+  - Accuracy after SHAP-based feature pruning: **84.55%**
+  - **+2.44% absolute accuracy gain**
+- **Interpretability Gains**:
+  - Clearly identified key drivers of loan decisions (e.g., age, credit history, income stability)
+  - Enabled case-level explanations for rejected applicants
+- **Practical Impact**:
+  - Demonstrated that xAI can be used to design **efficient, transparent, and trustworthy loan screening systems**
+  - Showed the feasibility of reducing feature complexity while improving performance
+- **Outcome**:
+  - Submitted as a financial data analysis competition project
+  - Successfully implemented an end-to-end explainable loan screening pipeline
+
+
+## Commemorative Photo
+![Commemorative Photo](..\images\awards\2024-01-27-xAI_Financial\xAI3_photo.png)
+<br>
+
+
+---
+
+## 📚 References
+[1] S. Lundberg and S.-I. Lee,  
+*A Unified Approach to Interpreting Model Predictions*,  
+arXiv:1705.07874, 2017.  
+https://arxiv.org/abs/1705.07874

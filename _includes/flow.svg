@@ -1,5 +1,0 @@
-<svg viewBox="0 0 240 118" fill="none" aria-hidden="true">
-  {% for i in (0..25) %}
-  <path d="M-2 {{ i | times: 2 | plus: 20 }} C 76 {{ i | times: 5 | minus: 60 }}, 140 {{ i | times: -6 | plus: 204 }}, 242 {{ i | times: 3 | plus: 10 }}" stroke="currentColor" stroke-width="1.6"/>
-  {% endfor %}
-</svg>

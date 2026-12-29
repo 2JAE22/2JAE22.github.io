@@ -1,24 +1,45 @@
 <header class="header">
-  <div class="wrap toolbar">
-    <a href="{{ root }}/" class="brand"><img src="/images/viewfinder.svg" alt="" width="28" height="28">2JAE22</a>
-    <nav id="nav" aria-label="{{ t.nav }}">
-      <a href="{{ root }}/"{% if page.section == 'home' %} aria-current="page"{% endif %}>{{ t.home }}</a>
-      <a href="{{ root }}/projects/"{% if page.section == 'projects' %} aria-current="location"{% endif %}>{{ t.projects }}</a>
-      <a href="{{ root }}/#publications">{{ t.research }}</a>
-      <a href="{{ root }}/awards/"{% if page.section == 'awards' %} aria-current="location"{% endif %}>{{ t.awards }}</a>
-      <a href="{{ root }}/#profile">{{ t.profile }}</a>
-    </nav>
-    <div class="preferences">
-      <div class="languages" role="group" aria-label="{{ t.languages }}">
-        <a href="{{ page.korean_url | relative_url }}" lang="ko" hreflang="ko"{% if lang == 'ko' %} aria-current="page"{% endif %}>한국어</a>
-        <a href="{{ page.korean_url | prepend: '/en' | relative_url }}" lang="en" hreflang="en"{% if lang == 'en' %} aria-current="page"{% endif %} aria-label="EN · English">EN</a>
-      </div>
-      <button class="control theme" type="button" aria-label="{{ t.mode }}" data-light="{{ t.light }}" data-dark="{{ t.dark }}">
-        {% include icon.html name='moon' %}{% include icon.html name='sun' %}
-      </button>
-      <button class="control burger" type="button" aria-label="{{ t.nav }}" aria-expanded="false" aria-controls="nav">
-        {% include icon.html name='menu' %}{% include icon.html name='close' %}
-      </button>
-    </div>
-  </div>
+
+	<div class="wrap">
+
+		{% if site.data.settings.header_settings.logo_image %}
+		<a href="{{ site.baseurl }}/" class="header__logo">
+			<img src="{{ site.data.settings.header_settings.logo_image | relative_url }}" class="header__logo__img">
+		</a>
+		{% else %}
+		<a href="{{ site.baseurl }}/" class="header__title">
+			{{ site.data.settings.basic_settings.site_title }}
+		</a>
+		{% endif %}
+
+		<div class="menu">
+			<div class="menu__toggle js-menu-toggle">
+				<div class="menu__toggle__icon"><span></span></div>
+			</div>
+			<div class="menu__wrap">
+				<ul class="menu__list">
+					{% for item in site.data.settings.menu_settings.menu_items %}
+						{% if item.sub_items %}
+							<li class="menu__list__item menu__list__item--dropdown">
+								<a href="{{ item.url | relative_url }}" class="menu__list__item__link">{{ item.title }}</a>
+								<ul class="menu__dropdown">
+									{% for sub in item.sub_items %}
+										<li class="menu__dropdown__item">
+											<a href="{{ sub.url | relative_url }}" class="menu__dropdown__item__link">{{ sub.title }}</a>
+										</li>
+									{% endfor %}
+								</ul>
+							</li>
+						{% else %}
+							<li class="menu__list__item">
+								<a href="{{ item.url | relative_url }}" class="menu__list__item__link">{{ item.title }}</a>
+							</li>
+						{% endif %}
+					{% endfor %}
+				</ul>
+			</div>
+		</div>
+
+	</div>
+
 </header>
