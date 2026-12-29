@@ -3,9 +3,17 @@
  <g transform="translate(205 93) rotate(-10)" fill="#174147">
   <rect width="284" height="375" x="-105" y="8" rx="4"/>
   <text fill="#bfdae1" x="-80" y="52" font-size="14">Flow-Multi　 01 / 03</text>
-  <text fill="#fff" x="-80" y="120" font-size="34" font-weight="700">Two apples</text>
-  <g fill="#fc9c73"><circle cx="-49" cy="244" r="34"/><circle cx="30" cy="244" r="34"/><circle cx="109" cy="244" r="34"/></g>
-  <path stroke="#d5e8ae" d="M-51 214q0 -29 15 -24M28 214q0 -29 15 -24M107 214q0 -29 15 -24" fill="none" stroke-width="6"/>
+  <text fill="#fff" x="-80" y="120" font-size="34" font-weight="700">Two robots</text>
+  <defs><g id="robot">
+   <path d="M0 -21v-16" stroke="#d5e8ae" stroke-width="4"/>
+   <circle cy="-37" r="6" fill="#d5e8ae"/>
+   <rect x="-33" y="-24" width="66" height="54" rx="17" fill="#fc9c73"/>
+   <rect x="-25" y="-16" width="50" height="38" rx="11" fill="#174147"/>
+   <path d="M-11 0v5M11 0v5" stroke="white" stroke-width="6" stroke-linecap="round"/>
+  </g></defs>
+  <use href="#robot" x="-49" y="244"/>
+  <use href="#robot" x="30" y="244"/>
+  <use href="#robot" x="109" y="244"/>
  </g>
  <g transform="translate(482 72) rotate(9)">
    <rect width="278" height="365" rx="4" fill="#236466"/>

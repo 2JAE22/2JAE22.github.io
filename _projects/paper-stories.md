@@ -5,20 +5,29 @@ title_ko: 논문에서 인스타그램 카드와 PDF 해설 영상까지
 description: Turn passages from papers and X posts into Instagram slides and narrated videos that follow the original PDF.
 description_ko: 논문과 X 글에서 고른 대목을 인스타그램 카드와 PDF 해설 영상으로 만듭니다.
 featured_image: /images/work/paper-stories.svg
+demo:
+  path: /media/paper-stories
+  seconds: 32
 category:
   ko: 콘텐츠 제작 자동화
   en: Content automation
 year: 2026
 order: 2
 ---
+{% include project-demo.html %}
+
 {% if page.lang == 'ko' %}
-## 한 편의 논문을 세 장으로
+## 만화 작업실에서 논문 한 편을 세 컷으로
 
-논문에서 말하고 싶은 내용을 고른 뒤 한 장에 한 가지 질문만 남깁니다. 첫 장에는 문제, 다음 장에는 연구자가 시도한 방법, 마지막 장에는 결과와 출처를 넣습니다. 아래는 제가 쓴 [Flow-Multi](https://doi.org/10.3390/s26041120)를 이 방식으로 소개하는 예시입니다.
+“로봇 두 대만 그려 줘.” 그런데 그림에는 세 대가 있습니다. 제가 쓴 논문 [Flow-Multi](https://doi.org/10.3390/s26041120)가 다룬 문제를 이렇게 첫 컷에 담았습니다. 두 번째 컷에는 그림을 평가한 기준을, 마지막 컷에는 실험 결과와 출처를 넣었습니다.
+
+이런 인스타그램 만화를 만들려고 **만화 작업실**을 개발했습니다. 태블릿에서 논문 출처를 확인하고 말풍선을 끌어다 놓은 뒤, 두 번 눌러 대사를 씁니다. 내보내면 인스타그램에 올릴 정사각형 JPG와 원화·말풍선·글자를 따로 수정할 수 있는 PSD가 함께 저장됩니다.
 {% else %}
-## A paper in three slides
+## One paper in three panels with Instatoon Studio
 
-I pick a few passages and give each slide one job. The first poses a question, the second explains the method, and the last shows the result and its source. Here’s how I’d introduce my own paper, Flow-Multi.
+“Draw two robots.” The picture shows three. That’s how I introduce the problem behind my paper, [Flow-Multi](https://doi.org/10.3390/s26041120). The second panel shows how we evaluated images. The third gives the result and links back to the paper.
+
+I built **Instatoon Studio** to make comics like this for Instagram. On a tablet, I can check the source, drag a speech bubble into place and double-tap to write the dialogue. Each panel exports as a square JPG for Instagram and a PSD with separate layers for the art, bubbles and text.
 {% endif %}
 
 {% include story-example.html %}
@@ -30,7 +39,7 @@ I pick a few passages and give each slide one job. The first poses a question, t
 
 Python으로 문서와 음성을 정리하고, JavaScript로 각 프레임의 SVG를 그립니다. FFmpeg로 영상을 출력합니다. 문장과 시간을 분리해 두어서 밑줄이나 확대 위치만 바꿀 때는 녹음을 다시 할 필요가 없습니다.
 
-인스타그램용 작업에서는 그림과 글자를 별도 레이어로 두고, 업로드용 이미지와 수정용 파일을 함께 내보냅니다. 게시 전에는 수치가 나온 조건과 출처를 원문에서 한 번 더 확인합니다.
+게시 전에는 수치가 나온 조건과 출처를 원문에서 한 번 더 확인합니다.
 {% else %}
 ## A video that follows the PDF
 
@@ -38,5 +47,5 @@ I map selected passages to their positions on the page and the timing of the nar
 
 Python prepares the document and audio. JavaScript draws SVG frames, and FFmpeg renders the video. Keeping the timing separate lets me adjust an underline or zoom without recording the voice again.
 
-For Instagram, I keep illustrations and text on separate layers and export editable files alongside the finished images. Before posting, I check the numbers and experimental conditions against the source.
+Before posting, I check the numbers and experimental conditions against the source.
 {% endif %}
