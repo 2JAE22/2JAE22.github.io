@@ -24,6 +24,9 @@
                 {% if lang == 'ko' %}{{ item.date | date: "%Y년 %-m월" }} · {{ item.prize_ko }}{% else %}{{ item.date | date: "%b %Y" }} · {{ item.prize }}{% endif %}
               {% elsif item.category %}
                 {{ item.year }} · {{ item.category[lang] }}
+                {% if item.demo %}
+                  <a class="demo-link" href="{{ href }}#demo"><i class="fa-solid fa-circle-play" aria-hidden="true"></i> {% if lang == 'ko' %}{{ item.demo.seconds }}초 영상 보기{% else %}Watch {{ item.demo.seconds }}s demo{% endif %}</a>
+                {% endif %}
               {% else %}
                 {{ item.start_date | date: "%Y.%m.%d" }} – {{ item.end_date | date: "%Y.%m.%d" }}
               {% endif %}

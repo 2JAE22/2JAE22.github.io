@@ -1,0 +1,26 @@
+{% assign film = page.demo.path | append: '/' | append: page.lang | relative_url %}
+{% if page.lang == 'ko' %}
+  {% assign language_name = '한국어' %}
+  {% assign demo_label = '한국어 시연 영상' %}
+{% else %}
+  {% assign language_name = 'English' %}
+  {% assign demo_label = 'English demo' %}
+{% endif %}
+<figure class="project-demo" id="demo">
+  <div class="demo-player">
+    <video width="1280" height="720" controls playsinline preload="none"
+           poster="{{ film }}.jpg" aria-label="{{ page.title | escape }} · {{ demo_label }}">
+      <source src="{{ film }}.mp4" type="video/mp4">
+      <track kind="captions" src="{{ film }}.vtt" srclang="{{ page.lang }}" label="{{ language_name }}">
+      <a href="{{ film }}.mp4">{{ demo_label }} (MP4)</a>
+    </video>
+    <button type="button" class="demo-start" hidden
+            aria-label="{% if page.lang == 'ko' %}{{ page.title | escape }} 한국어 영상 재생{% else %}Play the {{ page.title | escape }} demo in English{% endif %}">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 13.8a1.2 1.2 0 0 1 1.8-1l16 10.2a1.2 1.2 0 0 1 0 2l-16 10.2a1.2 1.2 0 0 1-1.8-1Z" fill="currentColor"/></svg>
+    </button>
+  </div>
+  <figcaption>
+    {{ demo_label }} · {{ page.demo.seconds }}{% if page.lang == 'ko' %}초{% else %}s{% endif %} ·
+    <a href="{{ film }}.mp4" download="{{ page.demo.path | split: '/' | last }}-{{ page.lang }}.mp4">{% if page.lang == 'ko' %}MP4 다운로드{% else %}Download MP4{% endif %}</a>
+  </figcaption>
+</figure>

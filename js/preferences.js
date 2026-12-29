@@ -57,6 +57,26 @@
 
 document.querySelector('.print-cv')?.addEventListener('click', () => window.print());
 
+// Leave the browser's controls available without JS. On small screens their
+// gradient would cover the poster text, so show a play button until playback.
+document.querySelectorAll('.demo-player').forEach(player => {
+  const video = player.querySelector('video');
+  const start = player.querySelector('.demo-start');
+  if (!video.canPlayType('video/mp4')) return;
+  const showControls = () => {
+    start.hidden = true;
+    video.controls = true;
+  };
+  video.addEventListener('play', showControls, { once: true });
+  start.addEventListener('click', () => {
+    showControls();
+    video.focus({ preventScroll: true });
+    video.play().catch(() => { /* The visitor can retry using the native controls. */ });
+  });
+  video.controls = false;
+  start.hidden = false;
+});
+
 const slider = document.querySelector('.compare input');
 if (slider) {
   const changeSplit = () => {

@@ -5,12 +5,17 @@ title_ko: Free Highlighter AI
 description: Open an arXiv PDF in Chrome, highlight passages and jump from an explanation back to the exact sentence in the paper.
 description_ko: Chrome에서 arXiv PDF를 열면 전용 리더가 뜹니다. 연구 문제와 방법, 결과를 색으로 구분하고 요약에서 근거 문장으로 바로 돌아갈 수 있습니다.
 featured_image: /images/work/free-highlighter.png
+demo:
+  path: /media/free-highlighter
+  seconds: 36
 category:
   ko: Chrome 확장 프로그램
   en: Chrome extension
 year: 2026
 order: 1
 ---
+{% include project-demo.html %}
+
 {% if page.lang == 'ko' %}
 ## 요약에서 원문으로 돌아가기
 

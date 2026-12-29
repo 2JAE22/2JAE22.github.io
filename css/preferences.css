@@ -137,6 +137,12 @@ html[data-theme=dark] .single-post a.button:hover {background:#235079}
 .post__subtitle {color:var(--blue)}
 .post__title a {color:var(--ink)}
 .post__title a::after {content:"";position:absolute;inset:0}
+/* Keep the demo link above the title's stretched hit area. */
+.post__subtitle .demo-link {position:relative;z-index:1;color:var(--blue);display:inline-block;white-space:nowrap;padding-block:7px;margin:-7px 0 -7px 12px;font-weight:600}
+.demo-link:hover {text-decoration:underline;text-underline-offset:3px}
+@media(max-width:480px) {
+  .post__subtitle .demo-link {display:block;width:fit-content;margin:0 0 -7px}
+}
 .post__image {transition:transform .5s}
 .post:hover .post__image {transform:scale(1.04)}
 .post__image-wrap a {display:block;position:absolute;inset:0}
@@ -215,6 +221,13 @@ html[data-theme=dark] .single-post a.button:hover {background:#235079}
 .post__image[style*="drivue.svg"],.hero__image[style*="drivue.svg"] {background-size:32%;background-color:#111820}
 .entry :is(.example,figure) {margin:30px auto}
 .entry figcaption {margin-top:12px;line-height:1.6;color:var(--secondary);font-size:15px;text-align:center}
+.entry .project-demo {scroll-margin-top:24px;margin-top:0}
+.demo-player {position:relative}
+.entry .project-demo video {display:block;width:100%;height:auto;aspect-ratio:16/9;margin:0;background:#111}
+.demo-start {position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:none;color:#fff;cursor:pointer}
+.demo-start svg {position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);width:clamp(40px,8%,70px);border-radius:50%;background:#172339ec;box-shadow:0 3px 14px #12224235}
+.demo-start:is(:hover,:focus-visible) svg {background:#196fae}
+.project-demo figcaption a {color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 .work-shot img {max-width:100%;height:auto;border:1px solid var(--rule);margin:auto}
 .example-controls {display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-block:14px}
 .example-controls button {border:1px solid var(--rule);border-radius:4px;background:var(--surface);color:var(--nav);font:600 15px/1.35 Arial,sans-serif;cursor:pointer;padding:10px 16px;min-height:40px}
