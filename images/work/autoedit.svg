@@ -1,7 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 560" font-family="Arial,sans-serif">
 <rect width="840" height="560" fill="#121820"/>
 <g transform="translate(65 72)">
-<text x="5" y="28" font-size="28" font-weight="bold" fill="white">AutoEdit</text>
+<g transform="translate(5 -4) scale(.3)">
+<rect width="128" height="128" rx="32" fill="#b9f668"/>
+<path d="M36 24h20L36 104H16zm36 0 40 40-40 40H48l40-40-24-24z" fill="#132011"/>
+</g>
+<text x="54" y="26" font-size="30" font-weight="bold" fill="white">AI Studio</text>
 <g stroke="#3e4b5b" fill="none"><path d="M78 91H709M78 143H709M78 195H709M78 247H709M78 299H709M78 351H709M78 403H709"/><path d="M78 76v327M234 76v327M390 76v327M546 76v327M702 76v327" stroke-dasharray="4 4"/></g>
 <g font-size="16" font-family="monospace" fill="#a3b5c7"><text x="79" y="67">00:00</text><text x="232" y="67">00:05</text><text x="389" y="67">00:10</text><text x="545" y="67">00:15</text></g>
 <g font-size="18" fill="#bccde0" font-weight="bold"><text y="123">SEG</text><text y="175">SUB</text><text y="227">FX</text><text y="279">VOX</text><text y="331">SFX</text><text y="383">BGM</text></g>

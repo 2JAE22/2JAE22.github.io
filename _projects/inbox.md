@@ -1,5 +1,6 @@
 ---
 permalink: /projects/inbox/
+published: false
 title: Research inbox
 title_ko: AI 뉴스와 논문 수집함
 description: I collect new papers, AI news and posts from X in one inbox. For selected papers, the tool connects figures to the text and generates summaries in English and Korean.

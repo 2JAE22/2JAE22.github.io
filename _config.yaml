@@ -82,5 +82,6 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - README.md
+  - images/work/inbox.svg
   - vendor
   - github블로그_정리.txt
